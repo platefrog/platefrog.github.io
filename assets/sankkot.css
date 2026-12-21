@@ -1,0 +1,16 @@
+/* Sankkot design system 1.0 — shared web tokens.
+   Derived from the owner's Quiet Paper / Graphite Obsidian theme and DevArchive blog palette. */
+:root {
+  color-scheme:light;
+  --bg:#f6f5f2; --surface:#fff; --raised:#f6f7f8; --ink:#202833; --muted:#53616e;
+  --line:#d9dfe3; --accent:#1259a7; --accent-fill:#1261bf; --accent-dark:#0b4c99;
+  --soft:#e5eef9; --soft-ink:#194f86; --on-accent:#fff; --warning:#75490c; --warning-bg:#f7edda;
+  --radius:13px; --radius-small:9px;
+  --font-ui:Pretendard,"Pretendard Variable","Pretendard-Regular",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --font-prose:var(--font-ui); --font-title:var(--font-ui);
+  --reading-width:740px; --content-width:1080px; --leading:1.75;
+}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#1e1e20;--surface:#2c2c2e;--raised:#252527;--ink:#f2f2f4;--muted:#b4b4bb;--line:#424244;--accent:#82baff;--accent-fill:#0b62bf;--accent-dark:#0a51a0;--soft:#293b53;--soft-ink:#b7d8ff;--warning:#e7c794;--warning-bg:#493b2a}
+}
+::selection{background:var(--soft);color:var(--ink)}
