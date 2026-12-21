@@ -1,40 +1,61 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>박효진 | 연구 · 국어교육 · 강연</title>
-<meta name="description" content="박효진의 언어학 연구, 국어교육 및 주제별 강연 아카이브">
-<script>try{const t=localStorage.getItem('platefrog-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="./assets/profile.css">
-<style>
-:root{--font-ui:Inter,"Pretendard Variable",system-ui,sans-serif;--font-prose:var(--font-ui);--font-title:var(--font-ui)}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f5f2;--surface:#fff;--raised:#f6f7f8;--ink:#202833;--muted:#53616e;--line:#d9dfe3;--accent:#1259a7;--accent-fill:#1261bf;--accent-dark:#0b4c99;--soft:#e5eef9;--soft-ink:#194f86}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1e1e20;--surface:#2c2c2e;--raised:#252527;--ink:#f2f2f4;--muted:#b4b4bb;--line:#424244;--accent:#82baff;--accent-fill:#0b62bf;--accent-dark:#0a51a0;--soft:#293b53;--soft-ink:#b7d8ff}
-body{letter-spacing:-.012em}code,pre{font-family:"JetBrains Mono",monospace}.theme-select{font:inherit;font-size:.8rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px}.theme-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;text-align:left}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{color:var(--muted);padding:8px 0}.footer-links a:hover{color:var(--accent)}@media(max-width:600px){.nav{flex-wrap:wrap}.nav-links{flex-wrap:wrap;overflow:visible;gap:10px}.footer{align-items:flex-start;flex-direction:column;gap:4px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>박효진 | 연구 · 국어교육 · 강연</title>
+  <meta name="description" content="박효진의 언어학 연구, 국어교육 및 주제별 강연 아카이브">
+  <script src="./assets/appearance.js"></script>
+  <link rel="stylesheet" href="./assets/editorial.css">
 </head>
-<body>
-<header class="site-header"><nav class="nav" aria-label="주 메뉴"><a class="brand" href="./" aria-current="page">박효진</a><div class="nav-links"><a href="./#research">연구</a><a href="./lectures/">강연</a><a href="./#profile">프로필</a></div><select id="theme" class="theme-select" aria-label="화면 테마"><option value="system">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></nav></header>
-<main class="wrap">
-<section class="hero" id="profile" aria-labelledby="name"><div class="hero-top"></div><div class="hero-body">
-<div><h1 id="name">박효진 <span class="roman">Hyojin Park</span></h1><p class="subtitle">고등학교 국어교사 · 경남대학교 일반대학원 국어교육 박사과정</p><div class="topics" aria-label="연구 분야"><span class="tag">인지언어학</span><span class="tag">화용론</span><span class="tag">한국어 관형 구성</span><span class="tag">전산언어학</span><span class="tag">AI 활용 국어교육</span></div></div>
-<div class="hero-actions"><a class="btn" href="./lectures/">강연 아카이브 →</a><a class="btn secondary" href="https://github.com/platefrog">GitHub</a><a class="btn secondary" href="https://cognitivelinguistics.tistory.com/">티스토리</a></div></div></section>
-<div class="layout"><div class="stack">
-<section class="panel" id="lectures"><div class="section-head"><h2>강연 및 발표</h2><a href="./lectures/">전체 강연 보기 →</a></div>
-<article class="lecture"><p class="meta">2027년 1월 · 경남대학교 국어교육과 학부 특강 · 60분</p><h3><a href="./lectures/2027-knu/overview.html">교과서의 문장을 끝까지 물고 늘어진다면</a></h3><p>AI와 함께하는 한국어 문법 경계 탐험. 합성명사와 관형어 구성의 경계, 조사 ‘의’에 따른 해석 차이를 QR 퀴즈와 AI 비평으로 살펴봅니다.</p><div class="topics"><span class="tag">한국어 문법</span><span class="tag">인지언어학</span><span class="tag">AI 활용 국어교육</span></div><div class="actions"><a class="btn" href="./lectures/2027-knu/overview.html">강연 자료 보기 →</a><a class="btn secondary" href="./lectures/2027-knu/">슬라이드</a><a class="btn secondary" href="./lectures/2027-knu/#quiz">참여 퀴즈</a></div></article>
-<div class="section-head" style="margin:24px 0 0"><h2 style="font-size:1.05rem">주제별 강연 찾아보기</h2></div>
-<div class="topic-grid"><a class="topic-link" href="./lectures/?topic=grammar">한국어 문법 <span>자료 보기 →</span></a><a class="topic-link" href="./lectures/?topic=cognitive">인지언어학 <span>자료 보기 →</span></a><a class="topic-link" href="./lectures/?topic=ai">AI 활용 국어교육 <span>자료 보기 →</span></a></div></section>
-<section class="panel" id="research"><div class="section-head"><h2>주요 연구 및 논문</h2></div><ul class="pubs">
-<li><strong>구문 의미장의 벡터 공간 표현 방안에 대한 고찰</strong><span>박효진 (2026). 『담화와 인지』, 33(1), 83–109.</span></li>
-<li><strong>환유에 기초한 명시의미 해석</strong><span>박효진 (2025). 『언어과학연구』, 114, 421–451.</span></li>
-<li><strong>한국어 환유 표현의 화용적 양상에 대한 고찰</strong><span>박효진 (2024). 경남대학교 일반대학원 석사학위논문.</span></li>
-</ul></section>
-</div><aside class="stack aside" aria-label="프로필 및 바로가기">
-<section class="panel"><div class="section-head"><h2>학력 및 경력</h2></div><ul class="history"><li><strong>국어교육 박사과정</strong><span>경남대학교 일반대학원 · 2024–현재</span></li><li><strong>국어교육 석사</strong><span>경남대학교 일반대학원 · 2022–2024</span></li><li><strong>고등학교 국어교사</strong></li></ul></section>
-<section class="panel"><div class="section-head"><h2>바로가기</h2></div><ul class="quick"><li><a href="./lectures/">주제별 강연 아카이브 <span aria-hidden="true">→</span></a></li><li><a href="./lectures/2027-knu/#quiz">강연 참여 퀴즈 <span aria-hidden="true">→</span></a></li><li><a href="https://cognitivelinguistics.tistory.com/">교무 일지와 연구 노트 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/platefrog/platefrog.github.io">홈페이지 소스 코드 <span aria-hidden="true">↗</span></a></li><li><details class="contact"><summary>메일 보내기</summary><div class="contact-body"><a href="mailto:losaci@naver.com">losaci@naver.com</a><br><a class="btn secondary" href="mailto:losaci@naver.com">메일 앱 열기 →</a></div></details></li></ul></section>
-</aside></div>
-<footer class="footer"><span>© 2026 박효진 · platefrog</span><nav class="footer-links" aria-label="하단 링크"><a href="https://github.com/platefrog">GitHub ↗</a><a href="https://cognitivelinguistics.tistory.com/">티스토리 ↗</a><a href="mailto:losaci@naver.com">Contact</a><a href="#profile">맨 위로 ↑</a></nav></footer>
-<script>const theme=document.getElementById('theme');theme.value=document.documentElement.dataset.theme||'system';theme.addEventListener('change',()=>{const t=theme.value;if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{localStorage.setItem('platefrog-theme',t)}catch(e){}});</script>
-</main></body></html>
+<body class="home" id="top">
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <nav class="nav" aria-label="주 메뉴">
+    <a class="brand" href="./" aria-current="page">박효진<span class="brand-divider">/</span><span class="brand-en" lang="en">Hyojin Park</span></a>
+    <div class="nav-end"><div class="nav-links"><a href="./#research">연구</a><a href="./lectures/">강연</a><a href="./#profile">프로필</a></div><label class="theme-control"><span aria-hidden="true">◐</span><select data-theme-select aria-label="화면 테마"><option value="system">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></label></div>
+  </nav>
+</header>
+<main id="main" class="wrap editorial-layout">
+  <section id="profile" class="identity" aria-labelledby="name">
+    <h1 id="name">박효진</h1>
+    <p class="roman" lang="en">Hyojin Park</p>
+    <p class="identity-role">고등학교 국어교사<br>경남대학교 일반대학원<br>국어교육 박사과정</p>
+    <div class="identity-fields">
+      <h2>연구 분야</h2>
+      <p>인지언어학 · 화용론<br> 한국어 관형 구성 · 전산언어학<br> AI 활용 국어교육</p>
+    </div>
+  </section>
+  <div class="editorial-main">
+    <section class="editorial-section" id="lectures" aria-labelledby="lectures-title">
+      <div class="section-head"><h2 id="lectures-title">강연 및 발표</h2><a href="./lectures/">전체 강연 <span aria-hidden="true">↗</span></a></div>
+      <article class="feature">
+        <p class="meta"><time datetime="2027-01">2027. 01.</time><span>경남대학교 국어교육과 학부 특강 · 60분</span></p>
+        <h3><a href="./lectures/2027-knu/overview.html">교과서의 문장을<br class="feature-break"> 끝까지 물고 늘어진다면</a></h3>
+        <p class="feature-subtitle">AI와 함께하는 한국어 문법 경계 탐험</p>
+        <p class="feature-description">합성명사와 관형어 구성의 경계, 조사 ‘의’에 따른 해석 차이를 QR 퀴즈와 AI 비평으로 살펴봅니다.</p>
+        <div class="feature-actions"><a class="primary-link" href="./lectures/2027-knu/overview.html">강연 자료 <span aria-hidden="true">→</span></a><a href="./lectures/2027-knu/">슬라이드</a><a href="./lectures/2027-knu/#quiz">참여 퀴즈</a></div>
+      </article>
+      <nav class="by-topic" aria-label="주제별 강연"><span>주제별</span><a href="./lectures/?topic=grammar">한국어 문법</a><a href="./lectures/?topic=cognitive">인지언어학</a><a href="./lectures/?topic=ai">AI 활용 국어교육</a></nav>
+    </section>
+    <section id="research" class="editorial-section" aria-labelledby="research-title">
+      <div class="section-head"><h2 id="research-title">주요 연구 및 논문</h2><a href="https://scholar.google.com/citations?user=pytywn0AAAAJ&amp;hl=ko">Google Scholar <span aria-hidden="true">↗</span></a></div>
+      <ol class="publication-list">
+        <li><time datetime="2026">2026</time><div><h3>구문 의미장의 벡터 공간 표현 방안에 대한 고찰</h3><p>박효진. 『담화와 인지』, 33(1), 83–109.</p></div></li>
+        <li><time datetime="2025">2025</time><div><h3>환유에 기초한 명시의미 해석</h3><p>박효진. 『언어과학연구』, 114, 421–451.</p></div></li>
+        <li><time datetime="2024">2024</time><div><h3>한국어 환유 표현의 화용적 양상에 대한 고찰</h3><p>박효진. 경남대학교 일반대학원 석사학위논문.</p></div></li>
+      </ol>
+    </section>
+  </div>
+  <aside class="editorial-side" aria-label="학력 및 경력">
+    <h2>학력 및 경력</h2>
+    <dl class="education"><dt>국어교육 박사과정</dt><dd>경남대학교 일반대학원<br>2024–현재</dd><dt>국어교육 석사</dt><dd>경남대학교 일반대학원<br>2022–2024</dd><dt>고등학교 국어교사</dt></dl>
+    <a class="side-contact" href="mailto:losaci@naver.com">메일 보내기 <span aria-hidden="true">↗</span></a>
+  </aside>
+</main>
+<footer class="footer site-footer">
+  <div class="footer-inner"><div class="elsewhere"><span class="footer-label" lang="en">ELSEWHERE</span><nav class="footer-links" aria-label="외부 프로필 링크"><a href="https://github.com/platefrog">GitHub <span aria-hidden="true">↗</span></a><a href="https://cognitivelinguistics.tistory.com/">Tistory <span aria-hidden="true">↗</span></a><a href="https://brunch.co.kr/@linguistics">Brunch <span aria-hidden="true">↗</span></a><a href="https://scholar.google.com/citations?user=pytywn0AAAAJ&amp;hl=ko">Google Scholar <span aria-hidden="true">↗</span></a><a href="mailto:losaci@naver.com">Mail <span aria-hidden="true">↗</span></a></nav></div>
+  <div class="footer-bottom"><span>© 2026 박효진 · platefrog</span><div><a href="https://github.com/platefrog/platefrog.github.io">소스 코드</a><a href="#top">TOP ↑</a></div></div></div>
+</footer>
+</body>
+</html>
