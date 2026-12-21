@@ -1,0 +1,81 @@
+{
+  "lecture_id": "2027-01-knu-adnominal",
+  "title": "교과서의 문장을 끝까지 물고 늘어진다면",
+  "subtitle": "AI와 함께하는 한국어 문법 경계 탐험",
+  "speaker": "박효진",
+  "venue": "2027.01 경남대학교 국어교육과 특강",
+  "webhook_url": "",
+  "snapshot": {
+    "label": "예시 스냅샷 (실측 자료 아님)",
+    "pairs": [
+      {
+        "pair": "인간사냥",
+        "obj": 88,
+        "subj": 12
+      },
+      {
+        "pair": "갈비 생각",
+        "obj": 76,
+        "subj": 24
+      },
+      {
+        "pair": "학교 사진",
+        "obj": 68,
+        "subj": 32
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "‘인간사냥’에서 ‘인간’은 가장 먼저 무엇으로 읽히나요?",
+      "options": [
+        {
+          "value": "obj",
+          "label": "사냥당하는 대상(목적어)"
+        },
+        {
+          "value": "subj",
+          "label": "사냥하는 주체(행위자)"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "prompt": "‘인간의 사냥’에서는 ‘인간’이 어떻게 읽히나요?",
+      "options": [
+        {
+          "value": "subj",
+          "label": "사냥하는 주체(행위자)"
+        },
+        {
+          "value": "obj",
+          "label": "사냥당하는 대상(목적어)"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "prompt": "‘갈비 생각’과 ‘갈비의 생각’ 중 ‘고기/요리’ 맥락이 더 강한 쪽은?",
+      "options": [
+        {
+          "value": "no_ui",
+          "label": "갈비 생각 (무표기)"
+        },
+        {
+          "value": "with_ui",
+          "label": "갈비의 생각 (‘의’ 결합)"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "prompt": "‘*돌의 담’의 자연스러움 평정 (1: 매우 어색 ~ 7: 매우 자연스러움)",
+      "type": "scale",
+      "min": 1,
+      "max": 7,
+      "default": 2
+    }
+  ],
+  "poll_interval_ms": 5000
+}

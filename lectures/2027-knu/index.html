@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>교과서의 문장을 끝까지 물고 늘어진다면 — 2027 경남대 특강</title>
+  <style>
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --text: #f8fafc;
+      --muted: #cbd5e1; --accent: #38bdf8; --warn: #fbbf24; --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg); color: var(--text); overflow: hidden;
+    }
+    .deck { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 36px 56px; }
+    .slide { display: none; width: 100%; max-width: 1140px; }
+    .slide.active { display: block; animation: fade .2s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .kicker { color: var(--accent); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; margin-bottom: 14px; }
+    h1 { font-size: 3rem; line-height: 1.25; margin: 0 0 18px; letter-spacing: -0.02em; }
+    h2 { font-size: 2.15rem; line-height: 1.3; margin: 0 0 20px; }
+    p, li { font-size: 1.28rem; line-height: 1.65; color: var(--muted); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 20px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px 26px;
+    }
+    .box h3 { margin: 0 0 12px; font-size: 1.22rem; color: #fff; }
+    .quote {
+      border-left: 4px solid var(--warn); background: rgba(251,191,36,0.08);
+      padding: 18px 22px; border-radius: 0 12px 12px 0; font-size: 1.18rem; color: #fef3c7; line-height: 1.65;
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; background: #0c4a6e;
+      color: #bae6fd; font-size: 0.98rem; font-weight: 700; margin: 6px 6px 0 0;
+    }
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 1rem; font-weight: 600;
+    }
+    .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .bar-row { margin: 14px 0; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 1.05rem; margin-bottom: 6px; color: #e2e8f0; }
+    .bar-bg { background: #0f172a; border-radius: 8px; height: 22px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { background: var(--accent); height: 100%; transition: width .3s ease; }
+
+    .controls {
+      position: fixed; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 8px; z-index: 20; flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      background: rgba(30,41,59,0.94); color: #fff; border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    }
+    .page-num { color: #94a3b8; font-size: 0.9rem; margin-left: 6px; }
+
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.86);
+      align-items: center; justify-content: center; z-index: 50; padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      background: #fff; color: #0f172a; border-radius: 20px; padding: 28px 34px; text-align: center; max-width: 420px; width: 100%;
+    }
+    .modal-card img { width: 240px; height: 240px; margin: 12px 0; border-radius: 8px; border: 1px solid #e2e8f0; }
+
+    body.quiz-mode { overflow: auto; background: #f8fafc; color: #0f172a; }
+    .quiz-wrap { display: none; max-width: 580px; margin: 0 auto; padding: 24px 18px 60px; }
+    body.quiz-mode .deck, body.quiz-mode .controls { display: none; }
+    body.quiz-mode .quiz-wrap { display: block; }
+    .q-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    .q-card h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .q-opt { display: block; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.95rem; }
+    .submit-btn {
+      width: 100%; background: #1d4ed8; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    .deck { overflow:auto; padding-bottom:90px; }
+    .slide { margin:auto; }
+    .bar-row { margin:8px 0; }
+    .bar-bg { height:12px; }
+    #dist-title { font-size:1.05rem; }
+    #dist-question { color:#0f172a; border-radius:8px; }
+    .q-opt:has(input:checked) { border-color:#1d4ed8; background:#eff6ff; }
+    .submit-btn:disabled { opacity:.5; cursor:not-allowed; }
+    @media (max-width:740px) {
+      .deck {height:100dvh;padding:18px 14px 125px;align-items:flex-start;}
+      .grid2 {grid-template-columns:1fr;gap:12px;}
+      h1 {font-size:2rem;} h2 {font-size:1.5rem;} p,li{font-size:1rem;}
+      .box {padding:16px;} .controls {left:8px;right:8px;bottom:8px;background:var(--bg);padding:8px;}
+      .q-opt {padding:14px 10px;} 
+    }
+    @media print {
+      body { overflow: visible; background: #fff; color: #0f172a; }
+      .controls, .modal, .quiz-wrap { display: none !important; }
+      .deck { height: auto; display: block; padding: 0; }
+      .slide { display: block !important; page-break-after: always; padding: 36px; border: 1px solid #cbd5e1; margin-bottom: 16px; }
+      .box, .quote { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; } .box h3, p, li, .bar-label {color:#0f172a !important;} #refresh{display:none;} .deck{overflow:visible;}
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <section class="slide active">
+      <div class="kicker" id="s-venue">2027.01 경남대학교 국어교육과 특강</div>
+      <h1 id="s-title">교과서의 문장을 끝까지 물고 늘어진다면</h1>
+      <p id="s-sub" style="font-size:1.55rem; color:#e2e8f0;">AI와 함께하는 한국어 문법 경계 탐험</p>
+      <div style="margin-top:28px;">
+        <span class="pill" id="s-speaker">박효진</span>
+        <span class="pill">Q 키: QR 열기</span>
+        <span class="pill">← / → 키: 이동</span>
+        <span class="pill">S 키: 실시간/스냅샷/로컬 전환</span>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">01 · 도입 (0–8분)</div>
+      <h2>합성명사는 관형어 구성일까, 아닐까?</h2>
+      <div class="quote">
+        “아니요, 합성명사는 관형어 구성이 아닙니다. <strong>합성명사는 단어(형태론)</strong>이고, <strong>관형어는 문장 성분(통사론)</strong>이에요. ‘돌담’, ‘책가방’은 합성어이고, ‘새 책’, ‘예쁜 꽃’이 관형어입니다.”
+      </div>
+      <p style="margin-top:22px;">— 맥락 없는 AI 답변을 가정한 <strong>시연 예시</strong>.<br/><strong>‘*돌의 담’</strong>과 <strong>‘학교 사진’</strong>을 들이대는 순간 경계가 흔들립니다.</p>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">02 · 참여 (8–20분)</div>
+      <h2>먼저 여러분의 직관을 꺼내봅시다 (QR 퀴즈)</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>핵심 최소대립쌍</h3>
+          <ul>
+            <li><strong>돌담</strong> vs. <strong>*돌의 담</strong></li>
+            <li><strong>학교 사진</strong> vs. <strong>학교의 사진</strong></li>
+            <li><strong>갈비 생각</strong> vs. <strong>갈비의 생각</strong></li>
+            <li><strong>인간사냥</strong> vs. <strong>인간의 사냥</strong></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>참여 방법</h3>
+          <p><strong>Q 키</strong> 또는 우하단 <strong>[QR]</strong> 버튼으로 모바일 퀴즈에 접속해 1차 해석과 평정을 제출하세요.</p>
+          <p style="font-size:1rem; color:#94a3b8;">※ 이름·이메일 없이 참여하며, 강연 토론용으로 사용합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">03 · 실습 (20–35분)</div>
+      <h2>AI를 ‘정답기’가 아니라 ‘경계 압박기’로 쓰기</h2>
+      <div class="tabs">
+        <button class="tab active" onclick="showTab(0)">1단계: 규범 소환</button>
+        <button class="tab" onclick="showTab(1)">2단계: 반례 압박</button>
+        <button class="tab" onclick="showTab(2)">3단계: 변명 포착</button>
+      </div>
+      <div class="box" id="tab-content" style="min-height:210px;">
+        <h3>1단계 · 교과서 답변 박제</h3>
+        <p>“한국어 학교 문법에서 합성명사(돌담, 인간사냥)는 관형어 구문이야, 아니야? 고등학생에게 설명하듯 짧게 답해 줘.”</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">04 · 대조 및 해설 (35–50분)</div>
+      <h2>화자의 직관 분포 vs. AI의 설명</h2>
+      <div class="grid2">
+        <div class="box">
+          <label for="dist-question">집계 문항</label>
+          <select id="dist-question" aria-label="집계 문항" style="width:100%;padding:8px;margin:8px 0 12px;"></select>
+          <h3 id="dist-title">응답 분포</h3>
+          <div id="dist-bars"></div>
+          <p id="dist-source" role="status" style="font-size:0.95rem; color:#94a3b8; margin-top:12px;">설정을 불러오는 중…</p>
+          <button class="ctrl-btn" id="refresh" onclick="refreshLive()">실시간 새로고침</button>
+        </div>
+        <div class="box">
+          <h3>AI 설명과 비교</h3>
+          <p style="font-size:1rem">시연 답변: 합성명사는 단어이고 관형어는 문장 성분이다. 실제 AI 응답은 실습에서 확인합니다.</p>
+          <h3>논문 핵심 개념으로 연결</h3>
+          <ul>
+            <li><strong>선점(Preemption):</strong> 무표기 결합이 특정 슬롯을 먼저 굳힘</li>
+            <li><strong>비활성역 소거:</strong> 다른 경쟁 해석을 밀어냄</li>
+            <li><strong>‘의’ 재프로파일링:</strong> 닫혀 있던 주체·관계 해석을 다시 엶</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">05 · 마무리 (50–60분)</div>
+      <h2>예비 국어교사의 AI 활용 3원칙</h2>
+      <div class="box" style="margin-top:18px;">
+        <ol style="font-size:1.32rem; line-height:2;">
+          <li><strong>AI의 첫 답변을 정답으로 쓰지 않는다</strong> (교과서 요약의 한계 확인)</li>
+          <li><strong>언어학적 진정성(화자 직관·말뭉치)으로 먼저 검증한다</strong></li>
+          <li><strong>교육적 타당성(교실 설명 가능성)에 맞게 정제한다</strong></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" onclick="prev()">←</button>
+    <button class="ctrl-btn" onclick="next()">→</button>
+    <button class="ctrl-btn" onclick="toggleQR()">QR (Q)</button>
+    <button class="ctrl-btn" id="data-mode" onclick="toggleDataMode()">데이터 전환 (S)</button>
+    <button class="ctrl-btn" onclick="exportCSV()">CSV</button>
+    <button class="ctrl-btn" onclick="window.print()">PDF/인쇄</button>
+    <button class="ctrl-btn" onclick="window.location.hash='#quiz'">참여화면</button>
+    <span class="page-num" id="pageNum">1 / 6</span>
+  </div>
+
+  <div class="modal" id="qrModal" onclick="toggleQR(false)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 style="margin:0 0 6px;">모바일 QR 참여</h3>
+      <p style="margin:0; font-size:0.9rem; color:#475569;">스마트폰 카메라로 스캔하세요</p>
+      <img id="qrImg" alt="QR Code" />
+      <p style="margin:0 0 12px; font-size:0.8rem; color:#64748b; word-break:break-all;" id="qrUrl"></p>
+      <button class="ctrl-btn" style="background:#0f172a;" onclick="toggleQR(false)">닫기 (Esc)</button>
+    </div>
+  </div>
+
+  <div class="quiz-wrap">
+    <h2 style="margin:0 0 6px;">국어문법 경계 미니 퀴즈</h2>
+    <p style="margin:0 0 20px; color:#475569; font-size:0.95rem;">가장 먼저 떠오르는 해석을 골라 주세요. 이름·이메일은 수집하지 않습니다. 참여는 자율이며 강연 토론용으로만 사용합니다.</p>
+    <form id="quizForm">
+      <div id="questionsContainer"></div>
+      <button type="submit" class="submit-btn" disabled>응답 제출하기</button>
+      <p id="quizDone" role="status" style="color:#475569;font-weight:700;text-align:center;margin-top:14px;">설정을 불러오는 중…</p>
+    </form>
+  </div>
+
+  <script>
+    let CONFIG = null;
+    let mode = "snapshot";
+    const slides = [...document.querySelectorAll('.slide')];
+    let idx = 0;
+
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('pageNum').textContent = `${idx + 1} / ${slides.length}`;
+    }
+    function next() { idx = Math.min(slides.length - 1, idx + 1); renderSlide(); }
+    function prev() { idx = Math.max(0, idx - 1); renderSlide(); }
+
+    const tabData = [
+      ['1단계 · 교과서 답변 박제', '“한국어 학교 문법에서 합성명사(돌담, 인간사냥)는 관형어 구문이야, 아니야? 고등학생에게 설명하듯 짧게 답해 줘.”'],
+      ['2단계 · 최소대립쌍으로 찌르기', '“방금 네 정의대로라면 왜 *돌의 담 은 어색하고, 인간사냥 vs 인간의 사냥 은 의미 관계가 달라지는지 설명이 안 돼. ‘관용 표현/맥락 의존’으로 넘기지 말고 답해 봐.”'],
+      ['3단계 · 변명 포착 및 정제', 'AI가 예외 처리로 도망가는 지점을 표시하고, 실제 교실에서 쓸 수 있는 설명 수준으로 학생끼리 다시 고쳐 씁니다.']
+    ];
+    function showTab(n) {
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === n));
+      document.getElementById('tab-content').innerHTML = `<h3>${tabData[n][0]}</h3><p>${tabData[n][1]}</p>`;
+    }
+
+    function toggleQR(force) {
+      const m = document.getElementById('qrModal');
+      const open = force !== undefined ? force : !m.classList.contains('open');
+      m.classList.toggle('open', open);
+      if (open) {
+        const target = location.origin + location.pathname + '#quiz';
+        document.getElementById('qrUrl').textContent = target;
+        document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(target)}`;
+      }
+    }
+
+  </script>
+  <script src="./quiz.js"></script>
+
+</body>
+</html>
