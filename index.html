@@ -4,10 +4,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>박효진 | 연구 · 국어교육 · 강연</title>
 <meta name="description" content="박효진의 언어학 연구, 국어교육 및 주제별 강연 아카이브">
+<script>try{const t=localStorage.getItem('platefrog-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="./assets/profile.css">
+<style>
+:root{--font-ui:Inter,"Pretendard Variable",system-ui,sans-serif;--font-prose:var(--font-ui);--font-title:var(--font-ui)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f5f2;--surface:#fff;--raised:#f6f7f8;--ink:#202833;--muted:#53616e;--line:#d9dfe3;--accent:#1259a7;--accent-fill:#1261bf;--accent-dark:#0b4c99;--soft:#e5eef9;--soft-ink:#194f86}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1e1e20;--surface:#2c2c2e;--raised:#252527;--ink:#f2f2f4;--muted:#b4b4bb;--line:#424244;--accent:#82baff;--accent-fill:#0b62bf;--accent-dark:#0a51a0;--soft:#293b53;--soft-ink:#b7d8ff}
+body{letter-spacing:-.012em}code,pre{font-family:"JetBrains Mono",monospace}.theme-select{font:inherit;font-size:.8rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px}.theme-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;text-align:left}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{color:var(--muted);padding:8px 0}.footer-links a:hover{color:var(--accent)}@media(max-width:600px){.nav{flex-wrap:wrap}.nav-links{flex-wrap:wrap;overflow:visible;gap:10px}.footer{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
 </head>
 <body>
-<header class="site-header"><nav class="nav" aria-label="주 메뉴"><a class="brand" href="./" aria-current="page">박효진</a><div class="nav-links"><a href="./#research">연구</a><a href="./lectures/">강연</a><a href="./#profile">프로필</a></div></nav></header>
+<header class="site-header"><nav class="nav" aria-label="주 메뉴"><a class="brand" href="./" aria-current="page">박효진</a><div class="nav-links"><a href="./#research">연구</a><a href="./lectures/">강연</a><a href="./#profile">프로필</a></div><select id="theme" class="theme-select" aria-label="화면 테마"><option value="system">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></nav></header>
 <main class="wrap">
 <section class="hero" id="profile" aria-labelledby="name"><div class="hero-top"></div><div class="hero-body">
 <div><h1 id="name">박효진 <span class="roman">Hyojin Park</span></h1><p class="subtitle">고등학교 국어교사 · 경남대학교 일반대학원 국어교육 박사과정</p><div class="topics" aria-label="연구 분야"><span class="tag">인지언어학</span><span class="tag">화용론</span><span class="tag">한국어 관형 구성</span><span class="tag">전산언어학</span><span class="tag">AI 활용 국어교육</span></div></div>
@@ -26,5 +35,6 @@
 <section class="panel"><div class="section-head"><h2>학력 및 경력</h2></div><ul class="history"><li><strong>국어교육 박사과정</strong><span>경남대학교 일반대학원 · 2024–현재</span></li><li><strong>국어교육 석사</strong><span>경남대학교 일반대학원 · 2022–2024</span></li><li><strong>고등학교 국어교사</strong></li></ul></section>
 <section class="panel"><div class="section-head"><h2>바로가기</h2></div><ul class="quick"><li><a href="./lectures/">주제별 강연 아카이브 <span aria-hidden="true">→</span></a></li><li><a href="./lectures/2027-knu/#quiz">강연 참여 퀴즈 <span aria-hidden="true">→</span></a></li><li><a href="https://cognitivelinguistics.tistory.com/">교무 일지와 연구 노트 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/platefrog/platefrog.github.io">홈페이지 소스 코드 <span aria-hidden="true">↗</span></a></li><li><details class="contact"><summary>메일 보내기</summary><div class="contact-body"><a href="mailto:losaci@naver.com">losaci@naver.com</a><br><a class="btn secondary" href="mailto:losaci@naver.com">메일 앱 열기 →</a></div></details></li></ul></section>
 </aside></div>
-<footer class="footer">박효진 · 연구 및 교육</footer>
+<footer class="footer"><span>© 2026 박효진 · platefrog</span><nav class="footer-links" aria-label="하단 링크"><a href="https://github.com/platefrog">GitHub ↗</a><a href="https://cognitivelinguistics.tistory.com/">티스토리 ↗</a><a href="mailto:losaci@naver.com">Contact</a><a href="#profile">맨 위로 ↑</a></nav></footer>
+<script>const theme=document.getElementById('theme');theme.value=document.documentElement.dataset.theme||'system';theme.addEventListener('change',()=>{const t=theme.value;if(t==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{localStorage.setItem('platefrog-theme',t)}catch(e){}});</script>
 </main></body></html>
