@@ -35,3 +35,11 @@
 공식 문서: https://developers.google.com/apps-script/guides/web 및 https://developers.google.com/apps-script/guides/content
 
 추가 브라우저 검증 스크립트: Python Playwright 및 Chromium 설치 환경에서 포트 8765로 로컬 서버를 띄운 뒤 `python tests/browser_test.py`를 실행합니다. 이 스크립트는 실제 Google에 쓰지 않고 가상 API로 분리 기기 흐름을 검사합니다. 현재 작업 환경의 Chromium 실행 파일이 없어 브라우저 테스트는 실행 완료하지 못했습니다.
+
+## 연구자 홈페이지와 주제별 강연 아카이브
+
+- 루트 `index.html`: 연구자 프로필·강연 바로가기·연구 업적
+- `lectures/index.html`: 전체 강연 목록. `data-topics`에 해당 주제 키를 공백으로 구분하여 등록하면 `archive.js`가 필터링합니다. 현재 키: `grammar`, `cognitive`, `ai`.
+- `lectures/2027-knu/overview.html`: 기존 슬라이드와 퀴즈를 연결하는 강연 안내 페이지.
+- `assets/profile.css`: 홈페이지·아카이브·안내 페이지 공통 반응형 디자인.
+- 새 강연은 기존 강연 폴더를 복제하고 안내 페이지 및 목록에 카드 한 개를 추가하며 필요한 경우 홈페이지의 최근 강연 링크도 갱신합니다. 기존 슬라이드 주소는 그대로 유지합니다.

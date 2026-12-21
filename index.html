@@ -1,92 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>박효진 | 연구 · 국어교육 · 강연</title>
-  <style>
-    :root {
-      --bg: #f8fafc; --card: #ffffff; --text: #0f172a;
-      --muted: #475569; --accent: #1d4ed8; --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6;
-    }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
-    header { margin-bottom: 36px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
-    h1 { margin: 0 0 8px; font-size: 2.1rem; letter-spacing: -0.02em; }
-    .subtitle { margin: 0; color: var(--muted); font-size: 1.05rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .tag {
-      background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-    }
-    section { margin-top: 32px; }
-    h2 { font-size: 1.25rem; margin: 0 0 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 22px 24px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
-    }
-    .card h3 { margin: 0 0 6px; font-size: 1.12rem; }
-    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
-    .meta { font-size: 0.82rem; color: #64748b; margin-bottom: 10px; }
-    .btn {
-      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
-      padding: 9px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
-    }
-    .btn-ghost {
-      display: inline-block; background: #fff; color: var(--text); text-decoration: none;
-      padding: 9px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
-      border: 1px solid var(--border); margin-left: 8px;
-    }
-    ul { margin: 0; padding-left: 18px; color: var(--muted); }
-    li { margin-bottom: 8px; }
-    .notice {
-      background: #f1f5f9; border-left: 3px solid var(--accent); padding: 12px 16px;
-      border-radius: 0 8px 8px 0; font-size: 0.9rem; color: var(--muted); margin-top: 12px;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>박효진 | 연구 · 국어교육 · 강연</title>
+<meta name="description" content="박효진의 언어학 연구, 국어교육 및 주제별 강연 아카이브">
+<link rel="stylesheet" href="./assets/profile.css">
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>박효진</h1>
-      <p class="subtitle">고등학교 국어교사 · 경남대학교 일반대학원 국어교육 박사과정</p>
-      <div class="tags">
-        <span class="tag">인지언어학</span>
-        <span class="tag">화용론</span>
-        <span class="tag">한국어 관형 구성</span>
-        <span class="tag">전산언어학</span>
-        <span class="tag">AI 활용 국어교육</span>
-      </div>
-    </header>
-
-    <section>
-      <h2>강연 및 웹 슬라이드 아카이브</h2>
-      <div class="card">
-        <div class="meta">2027년 1월 · 경남대학교 국어교육과 학부 특강 (60분 · 즉석 1시간 프리셋 내장)</div>
-        <h3>교과서의 문장을 끝까지 물고 늘어진다면 — AI와 함께하는 국어문법 경계 탐험</h3>
-        <p>합성명사와 관형어 구성의 경계, 조사 ‘의’ 유무에 따른 해석 차이를 QR 퀴즈와 AI 비평으로 직접 확인하는 인터랙티브 특강입니다.</p>
-        <a class="btn" href="./lectures/2027-knu/">웹 슬라이드 열기</a>
-        <a class="btn-ghost" href="./lectures/2027-knu/#quiz">QR 참여 화면 보기</a>
-        <div class="notice">
-          새 강연 추가 방법: <code>lectures/2027-knu/</code> 폴더를 복제해 새 폴더를 만들고 <code>config.json</code>만 수정하면 아카이브에 누적됩니다.
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>주요 연구 및 논문</h2>
-      <div class="card">
-        <ul>
-          <li>박효진 (2026). 구문 의미장의 벡터 공간 표현 방안에 대한 고찰. 『담화와 인지』, 33(1), 83–109.</li>
-          <li>박효진 (2025). 환유에 기초한 명시의미 해석. 『언어과학연구』, 114, 421–451.</li>
-          <li>박효진 (2024). 한국어 환유 표현의 화용적 양상에 대한 고찰. 경남대학교 일반대학원 석사학위논문.</li>
-        </ul>
-      </div>
-    </section>
-  </div>
-</body>
-</html>
+<header class="site-header"><nav class="nav" aria-label="주 메뉴"><a class="brand" href="./" aria-current="page">박효진</a><div class="nav-links"><a href="./#research">연구</a><a href="./lectures/">강연</a><a href="./#profile">프로필</a></div></nav></header>
+<main class="wrap">
+<section class="hero" id="profile" aria-labelledby="name"><div class="hero-top"></div><div class="hero-body">
+<div><h1 id="name">박효진 <span class="roman">Hyojin Park</span></h1><p class="subtitle">고등학교 국어교사 · 경남대학교 일반대학원 국어교육 박사과정</p><div class="topics" aria-label="연구 분야"><span class="tag">인지언어학</span><span class="tag">화용론</span><span class="tag">한국어 관형 구성</span><span class="tag">전산언어학</span><span class="tag">AI 활용 국어교육</span></div></div>
+<div class="hero-actions"><a class="btn" href="./lectures/">강연 아카이브 →</a><a class="btn secondary" href="https://github.com/platefrog">GitHub</a></div></div></section>
+<div class="layout"><div class="stack">
+<section class="panel" id="lectures"><div class="section-head"><h2>강연 및 발표</h2><a href="./lectures/">전체 강연 보기 →</a></div>
+<article class="lecture"><p class="meta">2027년 1월 · 경남대학교 국어교육과 학부 특강 · 60분</p><h3><a href="./lectures/2027-knu/overview.html">교과서의 문장을 끝까지 물고 늘어진다면</a></h3><p>AI와 함께하는 한국어 문법 경계 탐험. 합성명사와 관형어 구성의 경계, 조사 ‘의’에 따른 해석 차이를 QR 퀴즈와 AI 비평으로 살펴봅니다.</p><div class="topics"><span class="tag">한국어 문법</span><span class="tag">인지언어학</span><span class="tag">AI 활용 국어교육</span></div><div class="actions"><a class="btn" href="./lectures/2027-knu/overview.html">강연 자료 보기 →</a><a class="btn secondary" href="./lectures/2027-knu/">슬라이드</a><a class="btn secondary" href="./lectures/2027-knu/#quiz">참여 퀴즈</a></div></article>
+<div class="section-head" style="margin:24px 0 0"><h2 style="font-size:1.05rem">주제별 강연 찾아보기</h2></div>
+<div class="topic-grid"><a class="topic-link" href="./lectures/?topic=grammar">한국어 문법 <span>자료 보기 →</span></a><a class="topic-link" href="./lectures/?topic=cognitive">인지언어학 <span>자료 보기 →</span></a><a class="topic-link" href="./lectures/?topic=ai">AI 활용 국어교육 <span>자료 보기 →</span></a></div></section>
+<section class="panel" id="research"><div class="section-head"><h2>주요 연구 및 논문</h2></div><ul class="pubs">
+<li><strong>구문 의미장의 벡터 공간 표현 방안에 대한 고찰</strong><span>박효진 (2026). 『담화와 인지』, 33(1), 83–109.</span></li>
+<li><strong>환유에 기초한 명시의미 해석</strong><span>박효진 (2025). 『언어과학연구』, 114, 421–451.</span></li>
+<li><strong>한국어 환유 표현의 화용적 양상에 대한 고찰</strong><span>박효진 (2024). 경남대학교 일반대학원 석사학위논문.</span></li>
+</ul></section>
+</div><aside class="stack aside" aria-label="프로필 및 바로가기">
+<section class="panel"><div class="section-head"><h2>학력 및 경력</h2></div><ul class="history"><li><strong>국어교육 박사과정</strong><span>경남대학교 일반대학원 · 2024–현재</span></li><li><strong>국어교육 석사</strong><span>경남대학교 일반대학원 · 2022–2024</span></li><li><strong>고등학교 국어교사</strong></li></ul></section>
+<section class="panel"><div class="section-head"><h2>바로가기</h2></div><ul class="quick"><li><a href="./lectures/">주제별 강연 아카이브 <span aria-hidden="true">→</span></a></li><li><a href="./lectures/2027-knu/#quiz">강연 참여 퀴즈 <span aria-hidden="true">→</span></a></li><li><a href="https://github.com/platefrog/platefrog.github.io">홈페이지 소스 코드 <span aria-hidden="true">↗</span></a></li></ul></section>
+</aside></div>
+<footer class="footer">박효진 · 연구 및 교육</footer>
+</main></body></html>
