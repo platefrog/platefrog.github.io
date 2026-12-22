@@ -7,14 +7,14 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1280,'height':800}); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(URL);page.locator('#dist-question option').first.wait_for(state='attached')
  assert page.locator('#data-mode').inner_text()=='데이터: 예시 (S)'
- page.keyboard.press('ArrowRight');assert page.locator('#pageNum').inner_text()=='2 / 6'
+ page.keyboard.press('ArrowRight');assert page.locator('#pageNum').inner_text()=='2 / 12'
  page.keyboard.press('q');assert page.locator('#qrModal').is_visible();assert page.locator('#qrUrl').inner_text().endswith('#quiz');page.keyboard.press('Escape')
  page.goto(URL+'#quiz');page.locator('.q-card').first.wait_for();assert page.locator('.q-card').count()==4
  for i in range(4): page.locator('.q-card').nth(i).locator('input').first.check()
  page.locator('.submit-btn').click();assert '미전송' in page.locator('#quizDone').inner_text()
  page.goto(URL);page.locator('#dist-question option').first.wait_for(state='attached');page.locator('#data-mode').click()
  assert '로컬' in page.locator('#dist-source').inner_text()
- for _ in range(4):page.locator('button[onclick="next()"]').click()
+ page.locator('#slide-picker').select_option('3')
  assert '1명' in page.locator('#dist-bars').inner_text()
  page.locator('#dist-question').select_option('q4');assert page.locator('#dist-bars .bar-row').count()==7
  assert not errors,errors
@@ -38,7 +38,7 @@ with sync_playwright() as p:
  for tab in [host,mobile]:
   tab.route('**/config.json',lambda r:r.fulfill(json=config));tab.route('https://script.google.com/macros/s/test/exec*',route);tab.on('pageerror',lambda e:errors.append(str(e)))
  host.goto(URL);host.locator('#dist-question option').first.wait_for(state='attached')
- for _ in range(4):host.keyboard.press('ArrowRight')
+ host.locator('#slide-picker').select_option('3')
  mobile.goto(URL+'#quiz');mobile.locator('.q-card').first.wait_for()
  assert mobile.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
  for i in range(4):mobile.locator('.q-card').nth(i).locator('input').first.check()

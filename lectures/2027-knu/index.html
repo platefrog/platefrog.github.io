@@ -1,119 +1,106 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>교과서의 문장을 끝까지 물고 늘어진다면 — 2027 경남대 특강</title>
-  <link rel="stylesheet" href="../../assets/lecture.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교과서의 문장을 끝까지 물고 늘어진다면 — 2027 경남대 특강</title>
+<script src="../../assets/appearance.js"></script>
+<link rel="stylesheet" href="../../assets/lecture.css">
+<link rel="stylesheet" href="./presentation.css?v=20261222">
 </head>
 <body>
-  <div class="deck" id="deck">
-    <section class="slide active">
-      <div class="kicker" id="s-venue">2027.01 경남대학교 국어교육과 특강</div>
-      <h1 id="s-title">교과서의 문장을 끝까지 물고 늘어진다면</h1>
-      <p id="s-sub" style="font-size:1.55rem; color:#e2e8f0;">AI와 함께하는 한국어 문법 경계 탐험</p>
-      <div style="margin-top:28px;">
-        <span class="pill" id="s-speaker">박효진</span>
-        <span class="pill">Q 키: QR 열기</span>
-        <span class="pill">← / → 키: 이동</span>
-        <span class="pill">S 키: 실시간/스냅샷/로컬 전환</span>
-      </div>
-    </section>
-
-    <section class="slide">
-      <div class="kicker">01 · 도입 (0–8분)</div>
-      <h2>합성명사는 관형어 구성일까, 아닐까?</h2>
-      <div class="quote">
-        “아니요, 합성명사는 관형어 구성이 아닙니다. <strong>합성명사는 단어(형태론)</strong>이고, <strong>관형어는 문장 성분(통사론)</strong>이에요. ‘돌담’, ‘책가방’은 합성어이고, ‘새 책’, ‘예쁜 꽃’이 관형어입니다.”
-      </div>
-      <p style="margin-top:22px;">— 맥락 없는 AI 답변을 가정한 <strong>시연 예시</strong>.<br/><strong>‘*돌의 담’</strong>과 <strong>‘학교 사진’</strong>을 들이대는 순간 경계가 흔들립니다.</p>
-    </section>
-
-    <section class="slide">
-      <div class="kicker">02 · 참여 (8–20분)</div>
-      <h2>먼저 여러분의 직관을 꺼내봅시다 (QR 퀴즈)</h2>
-      <div class="grid2">
-        <div class="box">
-          <h3>핵심 최소대립쌍</h3>
-          <ul>
-            <li><strong>돌담</strong> vs. <strong>*돌의 담</strong></li>
-            <li><strong>학교 사진</strong> vs. <strong>학교의 사진</strong></li>
-            <li><strong>갈비 생각</strong> vs. <strong>갈비의 생각</strong></li>
-            <li><strong>인간사냥</strong> vs. <strong>인간의 사냥</strong></li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3>참여 방법</h3>
-          <p><strong>Q 키</strong> 또는 우하단 <strong>[QR]</strong> 버튼으로 모바일 퀴즈에 접속해 1차 해석과 평정을 제출하세요.</p>
-          <p style="font-size:1rem; color:#94a3b8;">※ 이름·이메일 없이 참여하며, 강연 토론용으로 사용합니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide">
-      <div class="kicker">03 · 실습 (20–35분)</div>
-      <h2>AI를 ‘정답기’가 아니라 ‘경계 압박기’로 쓰기</h2>
-      <div class="tabs">
-        <button class="tab active" onclick="showTab(0)">1단계: 규범 소환</button>
-        <button class="tab" onclick="showTab(1)">2단계: 반례 압박</button>
-        <button class="tab" onclick="showTab(2)">3단계: 변명 포착</button>
-      </div>
-      <div class="box" id="tab-content" style="min-height:210px;">
-        <h3>1단계 · 교과서 답변 박제</h3>
-        <p>“한국어 학교 문법에서 합성명사(돌담, 인간사냥)는 관형어 구문이야, 아니야? 고등학생에게 설명하듯 짧게 답해 줘.”</p>
-      </div>
-    </section>
-
-    <section class="slide">
-      <div class="kicker">04 · 대조 및 해설 (35–50분)</div>
-      <h2>화자의 직관 분포 vs. AI의 설명</h2>
-      <div class="grid2">
-        <div class="box">
-          <label for="dist-question">집계 문항</label>
-          <select id="dist-question" aria-label="집계 문항" style="width:100%;padding:8px;margin:8px 0 12px;"></select>
-          <h3 id="dist-title">응답 분포</h3>
-          <div id="dist-bars"></div>
-          <p id="dist-source" role="status" style="font-size:0.95rem; color:#94a3b8; margin-top:12px;">설정을 불러오는 중…</p>
-          <button class="ctrl-btn" id="refresh" onclick="refreshLive()">실시간 새로고침</button>
-        </div>
-        <div class="box">
-          <h3>AI 설명과 비교</h3>
-          <p style="font-size:1rem">시연 답변: 합성명사는 단어이고 관형어는 문장 성분이다. 실제 AI 응답은 실습에서 확인합니다.</p>
-          <h3>논문 핵심 개념으로 연결</h3>
-          <ul>
-            <li><strong>선점(Preemption):</strong> 무표기 결합이 특정 슬롯을 먼저 굳힘</li>
-            <li><strong>비활성역 소거:</strong> 다른 경쟁 해석을 밀어냄</li>
-            <li><strong>‘의’ 재프로파일링:</strong> 닫혀 있던 주체·관계 해석을 다시 엶</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide">
-      <div class="kicker">05 · 마무리 (50–60분)</div>
-      <h2>예비 국어교사의 AI 활용 3원칙</h2>
-      <div class="box" style="margin-top:18px;">
-        <ol style="font-size:1.32rem; line-height:2;">
-          <li><strong>AI의 첫 답변을 정답으로 쓰지 않는다</strong> (교과서 요약의 한계 확인)</li>
-          <li><strong>언어학적 진정성(화자 직관·말뭉치)으로 먼저 검증한다</strong></li>
-          <li><strong>교육적 타당성(교실 설명 가능성)에 맞게 정제한다</strong></li>
-        </ol>
-      </div>
-    </section>
-  </div>
-
-  <div class="controls">
-    <button class="ctrl-btn" onclick="prev()">←</button>
-    <button class="ctrl-btn" onclick="next()">→</button>
-    <button class="ctrl-btn" onclick="toggleQR()">QR (Q)</button>
-    <button class="ctrl-btn" id="data-mode" onclick="toggleDataMode()">데이터 전환 (S)</button>
-    <button class="ctrl-btn" onclick="exportCSV()">CSV</button>
-    <button class="ctrl-btn" onclick="window.print()">PDF/인쇄</button>
-    <button class="ctrl-btn" onclick="window.location.hash='#quiz'">참여화면</button>
-    <span class="page-num" id="pageNum">1 / 6</span>
-  </div>
-
-  <div class="modal" id="qrModal" onclick="toggleQR(false)">
+<header class="present-header">
+  <a href="./overview.html" class="back-link">‹ 강연 안내</a>
+  <span class="present-name">한국어 문법 경계 탐험</span>
+  <label class="theme-control"><span>테마</span><select data-theme-select aria-label="화면 테마"><option value="system">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></label>
+</header>
+<main class="deck" id="deck" aria-label="발표 슬라이드">
+<section class="slide active cover" data-title="표지">
+  <div class="kicker" id="s-venue">2027.01 경남대학교 국어교육과 특강</div>
+  <div class="cover-main"><h1 id="s-title">교과서의 문장을 끝까지 물고 늘어진다면</h1>
+  <p id="s-sub">AI와 함께하는 한국어 문법 경계 탐험</p></div>
+  <div class="cover-foot"><strong id="s-speaker">박효진</strong><span>국어교육과 학부 특강 · 60분</span></div>
+</section>
+<section class="slide" data-title="오늘의 질문">
+  <div class="kicker">도입 · 0–8분</div>
+  <h2>문법의 분류는<br>의미의 해석을 모두 설명할까?</h2>
+  <div class="contrast"><div><span class="small-label">단어</span><strong>돌담</strong></div><span class="vs">↔</span><div><span class="small-label">구성</span><strong>돌의 담</strong></div></div>
+  <p class="takeaway">학교 문법에서의 분류와 실제 화자의 해석을 구별해 봅시다.</p>
+</section>
+<section class="slide" data-title="직관 참여 · QR">
+  <div class="kicker">참여 · 8–20분</div>
+  <h2>먼저, 자신의 직관으로 판단하기</h2>
+  <div class="split participation"><div class="example-list"><div>인간사냥 <span>↔</span> 인간의 사냥</div><div>갈비 생각 <span>↔</span> 갈비의 생각</div><div>돌의 담 <span>·</span> 자연스러움 평정</div></div>
+  <button class="qr-launch" onclick="toggleQR(true)"><span class="qr-symbol" aria-hidden="true">▦</span><strong>QR 참여하기</strong><span>스마트폰으로 접속 · 네 문항</span></button></div>
+  <p class="note">이름과 이메일을 수집하지 않습니다. 자율 참여이며 현재 퀴즈는 강연 토론용입니다. AI 답변은 참여 후 비교합니다.</p>
+</section>
+<section class="slide results" data-title="응답 분포">
+  <div class="kicker">참여 · 응답 읽기</div>
+  <h2>우리의 해석은 어디로 모였을까?</h2>
+  <div class="split results-grid"><div class="box dist-box">
+    <label for="dist-question">집계 문항</label><select id="dist-question" aria-label="집계 문항"></select>
+    <h3 id="dist-title">응답 분포</h3><div id="dist-bars"></div>
+    <p id="dist-source" role="status">설정을 불러오는 중…</p><button class="ctrl-btn" id="refresh" onclick="refreshLive()">실시간 새로고침</button>
+  </div><div class="reading"><h3>함께 생각해 볼 것</h3><ol><li>어떤 해석이 먼저 떠올랐나요?</li><li>표지가 바뀌면 분포도 바뀌나요?</li><li>소수 해석을 허용할 맥락은 무엇인가요?</li></ol><p class="note">예시 모드의 수치는 실제 청중 응답이 아닙니다.</p></div></div>
+</section>
+<section class="slide" data-title="AI의 첫 설명">
+  <div class="kicker">실습 · 20–35분</div>
+  <h2>합성명사는 관형어 구성일까?</h2>
+  <div class="quote demo-quote"><span class="small-label">가상의 AI 답변 · 시연용</span><p>“합성명사는 단어이고 관형어는 문장 성분입니다. ‘돌담’은 합성어이고, ‘예쁜 꽃’은 관형어가 포함된 구성입니다.”</p></div>
+  <p class="takeaway">분류 자체와 별개로, 두 명사의 의미 관계는 어떻게 설명할 수 있을까요?</p>
+</section>
+<section class="slide" data-title="표지와 의미 관계">
+  <div class="kicker">원리 · 표지</div>
+  <h2>같은 두 명사, 다른 해석</h2>
+  <div class="contrast"><div><span class="small-label">무표지 결합</span><strong>인간사냥</strong><span>인간을 사냥하는 일?</span></div><span class="vs">↔</span><div><span class="small-label">‘의’ 결합</span><strong>인간의 사냥</strong><span>인간이 사냥하는 일?</span></div></div>
+  <p class="takeaway">‘의’의 삽입이 단순한 형태 변화에 그치는지, 참여 역할의 해석까지 달라지는지 살펴봅니다.</p>
+</section>
+<section class="slide" data-title="관형절과 논항">
+  <div class="kicker">원리 · 관형절</div>
+  <h2>관형절에서는 무엇이 비어 있을까?</h2>
+  <div class="contrast"><div><strong>학생을 만난 교사</strong><div class="syntax"><b>□</b>가 학생을 만나다</div><span>교사 = 주어 역할</span></div><span class="vs">↔</span><div><strong>학생이 만난 교사</strong><div class="syntax">학생이 <b>□</b>를 만나다</div><span>교사 = 목적어 역할</span></div></div>
+  <p class="takeaway">같은 관형사절이라도 핵어가 해석되는 논항 역할은 달라질 수 있습니다.</p>
+</section>
+<section class="slide" data-title="상호 제약의 관점">
+  <div class="kicker">원리 · 의미 결합</div>
+  <h2>앞말만 뒷말을 꾸미는가?</h2>
+  <div class="relationship"><div class="concept"><strong>갈비</strong><span>음식 / 신체 / 인물 별명 등</span></div><div class="exchange"><span>의미 제약</span><b>⇄</b><span>상호 참조</span></div><div class="concept"><strong>생각</strong><span>생각의 주체 / 대상 등</span></div></div>
+  <p class="takeaway">결합 경험이 특정 해석을 선점하고, 다른 해석의 접근 가능성을 낮춘다는 가설을 검토해 봅시다.</p>
+  <p class="note">‘갈비의 생각’처럼 표지가 나타날 때에도 해석은 맥락에 따라 달라질 수 있습니다.</p>
+</section>
+<section class="slide" data-title="AI와 문답 실습">
+  <div class="kicker">실습 · AI 활용</div>
+  <h2>AI의 답을 반례로 검증하기</h2>
+  <div class="tabs"><button class="tab active" onclick="showTab(0)">① 기준 묻기</button><button class="tab" onclick="showTab(1)">② 반례 제시</button><button class="tab" onclick="showTab(2)">③ 설명 수정</button></div>
+  <div class="box prompt-box" id="tab-content"><h3>1단계 · 분류 기준 확인</h3><p>“한국어 학교 문법에서 합성명사(돌담, 인간사냥)는 관형어 구문이야, 아니야? 고등학생에게 설명하듯 짧게 답해 줘.”</p></div>
+  <p class="note">실제 AI 답변은 현장에서 확인합니다. 모형별 답변을 일반화하지 않습니다.</p>
+</section>
+<section class="slide" data-title="두 가지 실재성">
+  <div class="kicker">대조 및 해설 · 35–50분</div>
+  <h2>좋은 예문에는 두 가지 기준이 있다</h2>
+  <div class="contrast two-real"><div><span class="small-label">언어적 실재성</span><strong>실제 쓰이는가?</strong><p>말뭉치 속 화자의 표현과 맥락을 확인합니다.</p></div><span class="vs">＋</span><div><span class="small-label">교육적 실재성</span><strong>차이를 보여 주는가?</strong><p>학습 목표에 맞춰 최소대립쌍과 설명을 구성합니다.</p></div></div>
+  <p class="takeaway">실제 사용과 수업의 목적이 만나는 예문을 선별합니다.</p>
+</section>
+<section class="slide" data-title="예비교사 워크숍">
+  <div class="kicker">대조 및 해설 · 예문 감수</div>
+  <h2>AI가 생성한 예문을 교실에서 쓸 수 있을까?</h2>
+  <div class="steps"><div><b>1</b><strong>수집</strong><span>실제 용례와<br>AI 예문 비교</span></div><div><b>2</b><strong>검증</strong><span>의미·구조·맥락<br>판단</span></div><div><b>3</b><strong>수정</strong><span>학습 목표에 맞춘<br>최소대립쌍</span></div></div>
+  <p class="note">확인 경로: <a href="https://kli.korean.go.kr/corpus/" target="_blank" rel="noopener">국립국어원 모두의 말뭉치</a> · 교과서와 문법 참고서. 화면의 예문은 설명용 구성 예문입니다.</p>
+</section>
+<section class="slide conclusion" data-title="마무리">
+  <div class="kicker">마무리 · 50–60분</div>
+  <h2>AI가 만드는 설명을,<br>교사가 끝까지 검증한다.</h2>
+  <ol class="closing-list"><li>AI의 첫 답변을 정답으로 쓰지 않는다.</li><li>화자 직관과 실제 언어 자료로 확인한다.</li><li>학습자에게 설명할 수 있는 예문과 근거로 다듬는다.</li></ol>
+  <p class="note">토론 · 질의응답</p>
+</section>
+</main>
+<footer class="controls" aria-label="발표 조작">
+  <progress id="slide-progress" value="1" max="12" aria-label="발표 진행률"></progress>
+  <div class="nav-controls"><button class="ctrl-btn" id="prev-btn" onclick="prev()" aria-label="이전 슬라이드">←</button><span class="page-num" id="pageNum">1 / 12</span><button class="ctrl-btn" id="next-btn" onclick="next()" aria-label="다음 슬라이드">→</button><select id="slide-picker" aria-label="슬라이드 바로 가기"></select></div>
+  <div class="tools-controls"><button class="ctrl-btn" onclick="toggleQR()">QR (Q)</button><button class="ctrl-btn" id="data-mode" onclick="toggleDataMode()">데이터 전환 (S)</button><button class="ctrl-btn" onclick="exportCSV()">CSV</button><button class="ctrl-btn" onclick="window.print()">PDF/인쇄</button><button class="ctrl-btn" id="full-btn" onclick="toggleFullscreen()">전체 화면</button><button class="ctrl-btn" onclick="window.location.hash='#quiz'">참여화면</button></div>
+  <span id="fullscreen-note" role="status"></span>
+</footer>
+  <div class="modal" id="qrModal" role="dialog" aria-label="모바일 QR 참여" aria-hidden="true" onclick="toggleQR(false)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h3 style="margin:0 0 6px;">모바일 QR 참여</h3>
       <p style="margin:0; font-size:0.9rem; color:#475569;">스마트폰 카메라로 스캔하세요</p>
@@ -123,7 +110,7 @@
     </div>
   </div>
 
-  <div class="quiz-wrap">
+  <div class="quiz-wrap"><a href="#" class="back-link">‹ 발표 화면으로</a>
     <h2 style="margin:0 0 6px;">국어문법 경계 미니 퀴즈</h2>
     <p style="margin:0 0 20px; color:#475569; font-size:0.95rem;">가장 먼저 떠오르는 해석을 골라 주세요. 이름·이메일은 수집하지 않습니다. 참여는 자율이며 강연 토론용으로만 사용합니다.</p>
     <form id="quizForm">
@@ -142,14 +129,35 @@
     function renderSlide() {
       slides.forEach((s, i) => s.classList.toggle('active', i === idx));
       document.getElementById('pageNum').textContent = `${idx + 1} / ${slides.length}`;
+      document.getElementById('slide-picker').value = String(idx);
+      document.getElementById('slide-progress').value = idx + 1;
+      document.getElementById('prev-btn').disabled = idx === 0;
+      document.getElementById('next-btn').disabled = idx === slides.length - 1;
+      slides[idx].scrollTop = 0;
     }
     function next() { idx = Math.min(slides.length - 1, idx + 1); renderSlide(); }
     function prev() { idx = Math.max(0, idx - 1); renderSlide(); }
 
+    const picker = document.getElementById('slide-picker');
+    slides.forEach((slide,i) => picker.add(new Option((i+1)+'. '+slide.dataset.title, i)));
+    picker.addEventListener('change', () => { idx = Number(picker.value); renderSlide(); });
+    document.getElementById('slide-progress').max = slides.length;
+    renderSlide();
+    async function toggleFullscreen() {
+      try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+      catch (_) { document.getElementById('fullscreen-note').textContent = '이 브라우저에서는 전체 화면을 지원하지 않습니다.'; }
+    }
+    document.addEventListener('fullscreenchange', () => {document.getElementById('full-btn').textContent = document.fullscreenElement ? '전체 화면 종료' : '전체 화면';});
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.getElementById('qrModal').classList.contains('open')) toggleQR(false);
+      if (document.body.classList.contains('quiz-mode') || /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
+      if (e.key === 'Home') { e.preventDefault(); idx=0; renderSlide(); }
+      if (e.key === 'End') { e.preventDefault(); idx=slides.length-1; renderSlide(); }
+    });
     const tabData = [
-      ['1단계 · 교과서 답변 박제', '“한국어 학교 문법에서 합성명사(돌담, 인간사냥)는 관형어 구문이야, 아니야? 고등학생에게 설명하듯 짧게 답해 줘.”'],
-      ['2단계 · 최소대립쌍으로 찌르기', '“방금 네 정의대로라면 왜 *돌의 담 은 어색하고, 인간사냥 vs 인간의 사냥 은 의미 관계가 달라지는지 설명이 안 돼. ‘관용 표현/맥락 의존’으로 넘기지 말고 답해 봐.”'],
-      ['3단계 · 변명 포착 및 정제', 'AI가 예외 처리로 도망가는 지점을 표시하고, 실제 교실에서 쓸 수 있는 설명 수준으로 학생끼리 다시 고쳐 씁니다.']
+      ['1단계 · 분류 기준 확인', '“한국어 학교 문법에서 합성명사(돌담, 인간사냥)는 관형어 구문이야, 아니야? 고등학생에게 설명하듯 짧게 답해 줘.”'],
+      ['2단계 · 반례 제시', '“방금 네 정의대로라면 왜 *돌의 담 은 어색하고, 인간사냥 vs 인간의 사냥 은 의미 관계가 달라지는지 설명이 안 돼. ‘관용 표현/맥락 의존’으로 넘기지 말고 답해 봐.”'],
+      ['3단계 · 설명 검증과 수정', 'AI가 제시한 설명의 범위와 근거를 표시하고, 반례를 설명할 수 있는지 점검합니다. 교실에서 쓸 수 있는 말로 함께 수정합니다.']
     ];
     function showTab(n) {
       document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === n));
@@ -159,7 +167,7 @@
     function toggleQR(force) {
       const m = document.getElementById('qrModal');
       const open = force !== undefined ? force : !m.classList.contains('open');
-      m.classList.toggle('open', open);
+      m.classList.toggle('open', open); m.setAttribute('aria-hidden', String(!open));
       if (open) {
         const target = location.origin + location.pathname + '#quiz';
         document.getElementById('qrUrl').textContent = target;
