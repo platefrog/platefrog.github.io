@@ -1,5 +1,5 @@
 {
-  "lecture_id": "2027-01-knu-adnominal-v02",
+  "lecture_id": "2027-01-knu-adnominal-v03",
   "title": "교과서의 문장을 끝까지 물고 늘어진다면",
   "subtitle": "AI 시대의 문법 탐구: 관형 구성의 의미 해석을 중심으로",
   "speaker": "박효진",
@@ -9,6 +9,50 @@
   "questions": [
     {
       "id": "q1",
+      "prompt": "‘할머니 뼈다귀 해장국’에서 가장 먼저 떠오르는 해석은?",
+      "options": [
+        {
+          "value": "cook",
+          "label": "할머니가 만들거나 파는 해장국"
+        },
+        {
+          "value": "ingredient",
+          "label": "할머니의 뼈다귀로 만든 해장국"
+        },
+        {
+          "value": "name",
+          "label": "가게 이름 자체가 떠오름"
+        },
+        {
+          "value": "other",
+          "label": "다른 해석 / 판단하기 어려움"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "prompt": "‘할머니의 뼈다귀 해장국’에서 가장 먼저 떠오르는 해석은?",
+      "options": [
+        {
+          "value": "cook",
+          "label": "할머니가 만들거나 파는 해장국"
+        },
+        {
+          "value": "ingredient",
+          "label": "할머니의 뼈다귀로 만든 해장국"
+        },
+        {
+          "value": "name",
+          "label": "가게 이름 자체가 떠오름"
+        },
+        {
+          "value": "other",
+          "label": "다른 해석 / 판단하기 어려움"
+        }
+      ]
+    },
+    {
+      "id": "q3",
       "prompt": "‘곰 사냥꾼’에서 ‘곰’은 가장 먼저 어떻게 해석되나요?",
       "options": [
         {
@@ -26,7 +70,7 @@
       ]
     },
     {
-      "id": "q2",
+      "id": "q4",
       "prompt": "‘인간 사냥꾼’에서 ‘인간’은 가장 먼저 어떻게 해석되나요?",
       "options": [
         {
@@ -44,33 +88,48 @@
       ]
     },
     {
-      "id": "q3",
-      "prompt": "두 표현 중 음식으로서의 ‘갈비’가 더 쉽게 떠오르는 쪽은?",
+      "id": "q5",
+      "prompt": "‘장모님 양념통닭’에서 ‘장모님’은 어떻게 읽히나요?",
       "options": [
         {
-          "value": "no_ui",
-          "label": "갈비 생각 (무표지)"
+          "value": "cook",
+          "label": "통닭을 만들거나 파는 사람"
         },
         {
-          "value": "with_ui",
-          "label": "갈비의 생각 (‘의’ 결합)"
+          "value": "eater",
+          "label": "통닭을 먹는 사람"
         },
         {
-          "value": "equal",
-          "label": "두 표현이 비슷함"
+          "value": "name",
+          "label": "상호의 일부로 인식"
         },
         {
-          "value": "uncertain",
-          "label": "판단하기 어려움"
+          "value": "other",
+          "label": "다른 해석 / 판단하기 어려움"
         }
       ]
     },
     {
-      "id": "q4",
-      "prompt": "‘돌의 담’의 자연스러움 평정 (1: 매우 어색 ~ 7: 매우 자연스러움)",
-      "type": "scale",
-      "min": 1,
-      "max": 7
+      "id": "q6",
+      "prompt": "‘할머니 사진’에서 가장 먼저 떠오르는 해석은?",
+      "options": [
+        {
+          "value": "depicted",
+          "label": "할머니가 찍힌 사진"
+        },
+        {
+          "value": "photographer",
+          "label": "할머니가 찍은 사진"
+        },
+        {
+          "value": "owned",
+          "label": "할머니가 가진 사진"
+        },
+        {
+          "value": "other",
+          "label": "다른 해석 / 판단하기 어려움"
+        }
+      ]
     }
   ],
   "poll_interval_ms": 5000
