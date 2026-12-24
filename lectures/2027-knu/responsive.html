@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>화면 크기별 미리보기 | 2027 경남대 특강</title>
+<script src="../../assets/appearance.js"></script>
+<link rel="stylesheet" href="../../assets/editorial.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-ui,system-ui,sans-serif);background:var(--bg,#f6f5f2);color:var(--ink,#202833)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line,#d9dfe3)}
+header a{color:var(--accent,#1259a7);font-weight:550;text-decoration:none}h1{font-size:1rem;margin:0;flex:1}label{font-size:.88rem;display:flex;align-items:center;gap:6px}
+select{font:inherit;background:var(--surface,#fff);color:var(--ink,#202833);border:1px solid var(--line,#d9dfe3);border-radius:5px;padding:6px 9px;max-width:100%}
+main{padding:16px 10px;overflow:auto;text-align:center}
+.frame-wrap{display:inline-block;vertical-align:top;border:1px solid var(--line,#d9dfe3);background:var(--surface,#fff)}
+iframe{display:block;border:0;max-width:none}
+p{margin:0 0 12px;font-size:.85rem;color:var(--muted,#53616e)}
+@media(max-width:600px){header{padding:10px;gap:8px}label{width:100%}main{text-align:left;padding:8px 4px}main p{line-height:1.5}}
+</style>
+</head>
+<body>
+<header><a href="./overview.html">‹ 강연 안내</a><h1>화면 크기별 미리보기</h1><label>화면 <select id="viewport" aria-label="미리보기 화면 크기">
+<option value="390x844">스마트폰 세로 · 390 × 844</option>
+<option value="844x390">스마트폰 가로 · 844 × 390</option>
+<option value="768x1024">태블릿 세로 · 768 × 1024</option>
+<option value="1280x720">노트북 · 1280 × 720</option>
+<option value="1024x768">4:3 · 1024 × 768</option>
+</select></label></header>
+<main><p>미리보기 안에서 슬라이드 이동과 QR 참여 화면을 직접 사용할 수 있습니다.</p><div class="frame-wrap"><iframe id="preview-frame" title="발표 자료 화면 미리보기" src="./" width="390" height="844" allowfullscreen></iframe></div></main>
+<script>
+const select=document.getElementById('viewport'), frame=document.getElementById('preview-frame');
+function sizePreview(){const [w,h]=select.value.split('x').map(Number);frame.width=w;frame.height=h;}
+select.addEventListener('change',sizePreview);sizePreview();
+</script>
+</body>
+</html>
