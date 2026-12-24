@@ -135,7 +135,7 @@ $('quizForm').addEventListener('submit',async e=>{
   try {
     if(!endpoint){
       localRecord={response_id:randomId(),...Object.fromEntries(new FormData(e.target))};
-      save('local',localRecord);say('로컬 테스트 저장 완료 · Google Sheets 미전송');renderDistribution();return;
+      const saved=save('local',localRecord);say(saved?'로컬 테스트 저장 완료 · Google Sheets 미전송':'현재 화면에만 응답을 기록했습니다. 브라우저 저장 실패');renderDistribution();return;
     }
     const prior=stored('pending');
     const record=prior||{lecture_id:CONFIG.lecture_id,response_id:randomId(),...Object.fromEntries(new FormData(e.target))};
@@ -157,6 +157,6 @@ fetch('./config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('config'
   CONFIG=cfg;
   endpoint=validatedEndpoint(cfg.webhook_url);
   [['venue','s-venue'],['title','s-title'],['subtitle','s-sub'],['speaker','s-speaker']].forEach(([k,id])=>$(id).textContent=cfg[k]);
-  mode=endpoint?'live':'snapshot';buildQuiz();renderDistribution();syncMode();
+  mode=endpoint?'live':'local';buildQuiz();renderDistribution();syncMode();
   setInterval(()=>{if(mode==='live'&&!document.hidden)refreshLive();},Math.max(5000,Number(cfg.poll_interval_ms)||5000));
 }).catch(()=>{say('설정을 불러오지 못했습니다. 강연자에게 문의해 주세요.');$('dist-source').textContent='설정 오류';submit.disabled=true;});
