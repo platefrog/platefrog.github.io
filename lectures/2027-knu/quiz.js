@@ -51,9 +51,8 @@ function renderDistribution() {
     data=localAggregate().questions[q.id]; label='이 브라우저의 테스트 응답 · n='+data.n;
   }else {
     snapshot=true;
-    const p=CONFIG.snapshot?.pairs?.[0];
-    // Only q1 has a matching starter snapshot; other numbers are not measured results.
-    data=q.id==='q1'&&p&&p.pair==='인간사냥'?{n:100,counts:{obj:p.obj,subj:p.subj}}:null;
+    // Optional demonstration data must match the current question IDs.
+    data=CONFIG.snapshot?.questions?.[q.id]||null;
     label=data?'예시 스냅샷 · 실측 자료 아님':'이 문항의 예시 스냅샷 없음';
   }
   options(q).forEach((o,i)=>{
@@ -72,6 +71,7 @@ function renderDistribution() {
   $('dist-source').textContent=label;
   $('data-mode').textContent='데이터: '+({live:'실시간',snapshot:'예시',local:'로컬 테스트'}[mode])+' (S)';
   $('refresh').disabled=!endpoint||polling;
+  $('data-mode').disabled=!endpoint&&!CONFIG.snapshot;
 }
 async function refreshLive(){
   if(!CONFIG||!endpoint||polling||document.body.classList.contains('quiz-mode'))return;
@@ -83,7 +83,7 @@ async function refreshLive(){
   }catch(_){liveError='연결 실패';}finally{polling=false;renderDistribution();}
 }
 function toggleDataMode(){
-  const modes=endpoint?['live','snapshot','local']:['snapshot','local'];
+  const modes=[...(endpoint?['live']:[]),...(CONFIG.snapshot?['snapshot']:[]),'local'];
   mode=modes[(modes.indexOf(mode)+1)%modes.length];renderDistribution();if(mode==='live')refreshLive();
 }
 function exportCSV(){
