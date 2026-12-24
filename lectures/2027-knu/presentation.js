@@ -11,6 +11,7 @@
       document.getElementById('prev-btn').disabled = idx === 0;
       document.getElementById('next-btn').disabled = idx === slides.length - 1;
       slides[idx].scrollTop = 0;
+      document.getElementById('deck').scrollTop = 0;
     }
     function next() { idx = Math.min(slides.length - 1, idx + 1); renderSlide(); }
     function prev() { idx = Math.max(0, idx - 1); renderSlide(); }
@@ -20,6 +21,10 @@
     picker.addEventListener('change', () => { idx = Number(picker.value); renderSlide(); });
     document.getElementById('slide-progress').max = slides.length;
     renderSlide();
+    const compactTools = matchMedia('(max-width: 920px) and (orientation: portrait), (max-width: 730px)');
+    function syncToolsLayout(){document.getElementById('tools-menu').open = !compactTools.matches;}
+    compactTools.addEventListener('change',syncToolsLayout);
+    syncToolsLayout();
     async function toggleFullscreen() {
       try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
       catch (_) { document.getElementById('fullscreen-note').textContent = '이 브라우저에서는 전체 화면을 지원하지 않습니다.'; }
@@ -32,9 +37,9 @@
       if (e.key === 'End') { e.preventDefault(); idx=slides.length-1; renderSlide(); }
     });
     const tabData = [
-      ['자료 찾기', '앞말을 고정한 AB·AC·AD와 뒷말을 고정한 BA·CA·DA를 각각 제시해 줘. 가장 먼저 떠오르는 해석과 다른 가능한 해석을 구별해 줘.'],
-      ['가설 세우기', '각 구성에 ‘의’를 넣어 해석이 달라지는 경우를 나눠 줘. 결합 유형과 반복 사용, 문맥의 영향을 구별해 가설을 세워 줘.'],
-      ['반례 찾기', '방금 세운 가설에 맞지 않는 예문을 찾아 줘. 그 예문을 설명할 다른 가설이 있다면 함께 제시해 줘.']
+      ['자료 찾기', '상호를 출발점으로 AB·AC·AD와 BA·CA·DA 사례를 찾아 줘. 실제 용례와 비교를 위해 만든 표현을 구별해 줘.'],
+      ['가설 세우기', '각 구성에 ‘의’를 넣어 해석이 달라지는 경우를 나눠 줘. 상호의 친숙도, 결합 유형, 문맥의 영향을 구별해 가설을 세워 줘.'],
+      ['반례 찾기', '같은 설명이 상호가 아닌 ‘갈비 생각’ 같은 표현에서도 성립하는지 반례를 찾아 줘.']
     ];
     function showTab(n) {
       document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === n));
