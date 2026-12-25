@@ -187,24 +187,70 @@
 </section>
 <section class="slide section-divider" data-title="5부. AI와 문법 탐구">
   <div class="kicker">제5부</div>
-  <div class="section-content"><h2>AI와 문법 탐구</h2><p>예문을 찾고, 가설을 세우고, 반례를 찾아 보자.</p></div>
+  <div class="section-content"><h2>AI와 문법 탐구</h2><p>앞에서 발견한 관계를 다른 표현에서도 찾아볼 수 있을까?</p></div>
 </section>
-<section class="slide " data-title="AI에게 다시 묻다">
+<section class="slide" data-title="우리가 지금까지 발견한 것">
   <div class="kicker">제5부. AI와 문법 탐구</div>
-  <h2>AI에게 다시 묻다</h2><div class="tabs" aria-label="AI 실습 질문"><button class="tab active" onclick="showTab(0)">자료 찾기</button><button class="tab" onclick="showTab(1)">가설 세우기</button><button class="tab" onclick="showTab(2)">반례 찾기</button></div><div class="prompt-paper" id="tab-content"><h3>자료 찾기</h3><p>상호를 출발점으로 AB·AC·AD와 BA·CA·DA 사례를 찾아 줘. 실제 용례와 비교를 위해 만든 표현을 구별해 줘.</p></div>
+  <h2>우리가 지금까지 발견한 것</h2>
+  <table class="paper-table form-table"><colgroup><col style="width:28%"><col></colgroup><thead><tr><th scope="col">탐구 방식</th><th scope="col">앞에서 살펴본 내용</th></tr></thead><tbody>
+    <tr><th scope="row">관형 요소 고정</th><td><mark>할머니</mark> 뼈다귀 해장국 / <mark>할머니</mark> 목도리 / <mark>할머니</mark> 사진</td></tr>
+    <tr><th scope="row">핵어 고정</th><td>호식이 두마리 <mark>치킨</mark> / 처갓집 양념<mark>치킨</mark> / 굽네<mark>치킨</mark></td></tr>
+    <tr><th scope="row">형식의 변화</th><td>갈비 생각 / 갈비<mark>의</mark> 생각</td></tr>
+    <tr><th scope="row">고착화</th><td>특정 결합에서 어떤 의미 관계가 먼저 떠오르는가?</td></tr>
+  </tbody></table>
+  <p class="question">이와 유사한 현상이 나타나는 다른 예문을 찾을 수 있을까?</p>
 </section>
-<section class="slide " data-title="AI 예문의 검증">
+<section class="slide" data-title="AI에게 예문을 유추하게 해 보자">
   <div class="kicker">제5부. AI와 문법 탐구</div>
-  <h2>수업에 쓸 예문을 고르는 일</h2><div class="plain-cols"><div><h3>언어적 실재성</h3><p>실제 간판에서 어떤 이름을 사용하는가? 상호를 이미 아는 경우와 처음 보는 경우는 어떻게 다른가?</p><p class="secondary"><a href="https://kli.korean.go.kr/corpus/" target="_blank" rel="noopener">국립국어원 모두의 말뭉치</a></p></div><div><h3>교육적 실재성</h3><p>상호의 지식에 의존하지 않고도 두 예문에서 문법 현상을 비교할 수 있는가?</p><p class="secondary">교과서와 문법 참고서</p></div></div><p class="question">AI가 만든 설명은 실제 용례와 화자 판단을 통해 고쳐 쓸 수 있다.</p>
+  <h2>AI에게 예문을 유추하게 해 보자</h2>
+  <div class="prompt-paper" style="margin:.1em 0 .7em">
+    <span class="small-label">AI 입력</span>
+    <p>‘할머니 목도리 / 할머니 사진’과 ‘처갓집 양념치킨 / 굽네치킨’처럼 한 요소를 고정한 뒤 나머지를 바꾸며 관계를 비교하고 싶어. 이와 유사한 예문을 앞말 고정과 뒷말 고정으로 나누어 만들어 줘.</p>
+  </div>
+  <div class="grammar-examples">
+    <div><span>앞말 고정 (AB / AC / AD)</span><strong><mark>엄마</mark> 가방</strong><strong><mark>엄마</mark> 사진</strong><strong><mark>엄마</mark> 생각</strong></div>
+    <div><span>뒷말 고정 (BA / CA / DA)</span><strong>엄마 <mark>사진</mark></strong><strong>졸업 <mark>사진</mark></strong><strong>여권 <mark>사진</mark></strong></div>
+  </div>
+  <p class="question">각 예문에서 두 말은 어떤 관계를 맺는가?</p>
+</section>
+<section class="slide" data-title="AI에게 조건을 더해 보자">
+  <div class="kicker">제5부. AI와 문법 탐구</div>
+  <h2>AI에게 조건을 더해 보자</h2>
+  <div class="prompt-paper" style="margin:.1em 0 .6em">
+    <span class="small-label">AI 입력</span>
+    <p>비슷한 예문을 더 만들고 각각에 ‘의’를 넣어 줘. 해석이 달라지거나 유지되는 사례, 표현이 어색해지는 사례를 찾아 줘.</p>
+  </div>
+  <table class="paper-table form-table"><thead><tr><th scope="col">무표지 구성</th><th scope="col">‘의’ 결합 구성</th></tr></thead><tbody>
+    <tr><td>엄마 생각</td><td>엄마<mark>의</mark> 생각</td></tr>
+    <tr><td>친구 가방</td><td>친구<mark>의</mark> 가방</td></tr>
+    <tr><td>여행 생각</td><td>여행<mark>의</mark> 생각</td></tr>
+    <tr><td>친구 사진</td><td>친구<mark>의</mark> 사진</td></tr>
+  </tbody></table>
+  <p class="question">의미 관계가 달라지는 경우와 유지되는 경우, 여러 해석이 남는 경우를 구분해 보자.</p>
+</section>
+<section class="slide" data-title="AI가 찾은 예문으로 가설을 검증하다">
+  <div class="kicker">제5부. AI와 문법 탐구</div>
+  <h2>AI가 찾은 예문으로 가설을 검증하다</h2>
+  <div class="definition"><span class="small-label">검증용 가설</span><strong>‘의’가 결합하면 두 말의 관계가 하나로 정해진다.</strong></div>
+  <div class="control-pairs"><div><strong>친구 사진</strong><span>↔</span><strong>친구<mark>의</mark> 사진</strong></div></div>
+  <div class="example-trio" style="margin:.2em 0 .5em"><div><strong>친구가 찍은 사진</strong></div><div><strong>친구가 등장하는 사진</strong></div><div><strong>친구가 소유한 사진</strong></div></div>
+  <p class="question">‘의’를 넣은 뒤에도 여러 해석이 남는가? 어느 관계가 먼저 떠오르는가?</p>
+  <a class="source-link" href="https://kli.korean.go.kr/corpus/" target="_blank" rel="noopener">실제 문맥 확인: 국립국어원 모두의 말뭉치</a>
 </section>
 <section class="slide conclusion" data-title="문법을 가르친다는 것">
   <div class="kicker">제5부. AI와 문법 탐구</div>
-  <div class="closing"><h2>문법을 가르친다는 것</h2><p>이미 알고 있는 정의로 설명되지 않는 표현을 만나면, 그 차이가 어디에서 오는지 함께 묻는 것.</p><p class="closing-question">학생이 ‘할머니 뼈다귀 해장국’과 ‘할머니 사진’에서 ‘할머니’의 역할이 왜 다른지 묻는다면?</p></div>
+  <h2>문법을 가르친다는 것</h2>
+  <div class="example-trio"><div><strong>할머니 뼈다귀 해장국</strong></div><div><strong>할머니 목도리</strong></div><div><strong>할머니 사진</strong></div></div>
+  <div class="closing" style="margin:0 0 auto">
+    <p>처음에는 AI에게 세 표현의 문법적 차이를 물었다.</p>
+    <p>이제는 우리가 발견한 차이를 바탕으로 AI에게 새 예문을 찾게 하고, 그 예문으로 우리의 설명을 다시 검토한다.</p>
+    <p class="closing-question">학생에게 또 어떤 예문을 보여 줄 수 있을까?</p>
+  </div>
 </section>
 </main>
 <footer class="controls" aria-label="발표 조작">
-  <progress id="slide-progress" value="1" max="28" aria-label="발표 진행률"></progress>
-  <div class="nav-controls"><button class="ctrl-btn" id="prev-btn" onclick="prev()" aria-label="이전 슬라이드">←</button><span class="page-num" id="pageNum">1 / 28</span><button class="ctrl-btn" id="next-btn" onclick="next()" aria-label="다음 슬라이드">→</button><select id="slide-picker" aria-label="슬라이드 바로 가기"></select></div>
+  <progress id="slide-progress" value="1" max="30" aria-label="발표 진행률"></progress>
+  <div class="nav-controls"><button class="ctrl-btn" id="prev-btn" onclick="prev()" aria-label="이전 슬라이드">←</button><span class="page-num" id="pageNum">1 / 30</span><button class="ctrl-btn" id="next-btn" onclick="next()" aria-label="다음 슬라이드">→</button><select id="slide-picker" aria-label="슬라이드 바로 가기"></select></div>
   <div class="tools-controls"><button class="ctrl-btn" id="full-btn" onclick="toggleFullscreen()">전체 화면</button><button class="ctrl-btn print-btn" onclick="window.print()">PDF/인쇄</button></div>
 </footer>
 <script src="./presentation.js?v=20261225-v04"></script>
