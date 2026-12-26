@@ -4,15 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>교과서의 문장을 끝까지 물고 늘어진다면 — 2027 경남대 특강</title>
 <meta name="description" content="AI 시대의 문법 탐구: 관형 구성의 의미 해석을 중심으로. 경남대학교 국어교육과 특강, Canva 개정판 30장.">
-<meta name="lecture-revision" content="canva-20261226">
+<meta name="lecture-revision" content="canva-20261226-mobilefix">
 <script src="../../assets/appearance.js"></script>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--chrome:#f6f5f2;--chrome-panel:#fff;--chrome-ink:#202833;--chrome-line:#d6d8d9;--chrome-accent:#315c82;--canvas-paper:#f6f5f2;--canvas-ink:#202833;--canvas-accent:#315c82;--canvas-muted:#68717b;--canvas-rule:#d6d8d9;--canvas-raised:#e7e8e7;--canvas-navy:#315c82;--canvas-white:#f6f5f2;--font:"Noto Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--chrome:#202124;--chrome-panel:#282a2e;--chrome-ink:#f0f0f1;--chrome-line:#41454c;--chrome-accent:#a7ceee;--canvas-paper:#282a2e;--canvas-ink:#f0f0f1;--canvas-accent:#a7ceee;--canvas-muted:#bdc3cc;--canvas-rule:#4b5058;--canvas-raised:#383c42;--canvas-navy:#315c82;--canvas-white:#f6f5f2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--chrome:#202124;--chrome-panel:#282a2e;--chrome-ink:#f0f0f1;--chrome-line:#41454c;--chrome-accent:#a7ceee;--canvas-paper:#282a2e;--canvas-ink:#f0f0f1;--canvas-accent:#a7ceee;--canvas-muted:#bdc3cc;--canvas-rule:#4b5058;--canvas-raised:#383c42;--canvas-navy:#315c82;--canvas-white:#f6f5f2}}
-html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:var(--font);background:var(--chrome);color:var(--chrome-ink);display:flex;flex-direction:column;height:100dvh;min-height:0}
+html,body{margin:0;width:100%;max-width:100%;height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--chrome);color:var(--chrome-ink);display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;min-width:0}
 a{color:inherit;text-underline-offset:3px}
 button,select{font:inherit;color:inherit;min-height:38px;background:var(--chrome-panel);border:1px solid var(--chrome-line);border-radius:5px;padding:7px 10px}
 button{cursor:pointer;white-space:nowrap}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--chrome-accent);outline-offset:2px}
@@ -34,17 +34,24 @@ button{cursor:pointer;white-space:nowrap}button:disabled{opacity:.45;cursor:defa
 .canvas-image{overflow:hidden}
 .canvas-image img{position:absolute;display:block;max-width:none;max-height:none}
 .reading{display:none}
-body.read-mode .deck{display:block;overflow:auto;padding:0;container-type:normal}
-body.read-mode .stage{visibility:hidden;position:absolute;top:0;left:0;width:1920px;height:1080px;pointer-events:none;z-index:-2}
+body.read-mode .deck{display:block;overflow-y:auto;overflow-x:hidden;padding:0;container-type:normal;min-width:0}
+body.read-mode .stage{display:none}
 body.read-mode .reading{display:block;max-width:850px;margin:0 auto;padding:20px clamp(16px,5%,44px) 40px}
 .reading .read-slide{background:var(--canvas-paper);color:var(--canvas-ink);padding:18px;min-width:0;border-top:3px solid var(--canvas-navy)}
+.reading .read-slide[hidden]{display:none!important}
+.reading .reading-row>*{min-width:0;overflow-wrap:anywhere}
+.reading .reading-row:last-child{margin-bottom:0}
+.reading-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:clamp(12px,3.6vw,17px);line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
+.reading-table th,.reading-table td{padding:8px 4px;text-align:left;vertical-align:top;border-bottom:1px solid var(--canvas-rule)}
+.reading-table th{color:var(--canvas-accent);font-weight:600}
+.reading-table th:first-child{width:20%}
 .reading-row{display:grid;gap:12px;margin:0 0 22px;align-items:start}
 .reading-row.multiple{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));border-block-end:1px solid var(--canvas-rule);padding-bottom:12px}
 .reading-title{font-size:clamp(25px,6vw,40px);line-height:1.25;letter-spacing:-.045em;margin:0}
 .reading-text{font-size:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
 .reading-example{font-size:clamp(19px,4.5vw,28px);font-weight:550;line-height:1.45;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .reading .accent{color:var(--canvas-accent)}
-.reading figure{margin:0}.reading img{display:block;max-width:100%;height:auto}
+.reading figure{margin:0;min-width:0}.reading img{display:block;max-width:100%;height:auto}
 .controls{flex:none;border-top:1px solid var(--chrome-line);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));font-size:13px;background:var(--chrome-panel);position:relative}
 .controls progress{appearance:none;position:absolute;left:0;top:-2px;width:100%;height:2px;border:0;background:var(--chrome-line)}
 .controls progress::-webkit-progress-bar{background:var(--chrome-line)}.controls progress::-webkit-progress-value{background:var(--chrome-accent)}.controls progress::-moz-progress-bar{background:var(--chrome-accent)}
@@ -55,7 +62,8 @@ body.read-mode .reading{display:block;max-width:850px;margin:0 auto;padding:20px
 #full-btn{color:var(--chrome-accent);border-color:var(--chrome-accent);font-weight:600}
 .focus-mode .present-header{display:none}
 .focus-mode .deck{padding:0}.focus-mode .stage{border:0;box-shadow:none}
-@media(max-width:700px){.present-name{display:none}.controls{gap:4px;padding-inline:6px}.nav-controls,.tools-controls{gap:3px}.controls button,.controls select{min-height:38px;font-size:11px;padding:5px 6px}.print-btn{display:none}.controls #slide-picker{flex:1;width:90px;min-width:38px}.deck{padding:4px}.theme-control span{display:none}}
+@media(max-width:700px){.present-name{display:none}.controls{gap:4px;padding-inline:8px}.nav-controls,.tools-controls{gap:4px}.controls button,.controls select{min-height:44px;font-size:12px;padding:6px 8px}.print-btn{display:none}.controls #slide-picker{flex:1;width:90px;min-width:0}.deck{padding:4px}.theme-control span{display:none}}
+@media(max-width:600px) and (orientation:portrait){.controls{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding-top:6px}.nav-controls,.tools-controls{width:100%;min-width:0}.nav-controls button{min-width:44px}.tools-controls button:not(.print-btn){flex:1;min-width:0}.reading .read-slide{padding:16px 12px}.reading-row.multiple{grid-template-columns:repeat(auto-fit,minmax(min(116px,100%),1fr))}.reading-row{gap:10px;margin-bottom:18px}.reading-text{font-size:16px}.reading-title{font-size:clamp(24px,6vw,38px)}body.read-mode .reading{padding:14px 12px 24px}}
 @media(max-height:500px) and (orientation:landscape){.present-header{min-height:32px;padding-block:3px}.controls{padding-block:4px}.controls button,.controls select{min-height:28px;padding-block:3px}.deck{padding:2px}}
 @page{size:13.33333in 7.5in;margin:0}
 @media print{html,body{width:100%;height:auto;overflow:visible;display:block;color-scheme:light;background:white}
@@ -137,7 +145,7 @@ AB/AC/AD · BA/CA/DA</div></div><div class="canvas-object canvas-line" aria-hidd
 <section class="read-slide" data-page="14" hidden><div class="reading-row "><h2 class="reading-title">앞말 고정: AB / AC / AD</h2></div><div class="reading-row "><div class="reading-text">A = 할머니</div></div><div class="reading-row multiple"><div class="reading-example accent">할머니 뼈다귀 해장국</div><div class="reading-text">— 조리·판매</div></div><div class="reading-row multiple"><div class="reading-example accent">할머니 목도리</div><div class="reading-text">— 소유·착용·제작</div></div><div class="reading-row multiple"><div class="reading-example accent">할머니 사진</div><div class="reading-text">— 피사체·촬영·소유</div></div><div class="reading-row "><div class="reading-text">가능 관계의 예시이며 조사 결과가 아니다.</div></div></section>
 <section class="read-slide" data-page="15" hidden><div class="reading-row "><h2 class="reading-title">뒷말 고정: BA / CA / DA</h2></div><div class="reading-row "><div class="reading-text">후행 요소 A = 사진</div></div><div class="reading-row multiple"><div class="reading-example accent">할머니 사진</div><div class="reading-text">— 피사체·촬영·소유</div></div><div class="reading-row multiple"><div class="reading-example accent">졸업 사진</div><div class="reading-text">— 사건·시점</div></div><div class="reading-row multiple"><div class="reading-example accent">여권 사진</div><div class="reading-text">— 용도</div></div><div class="reading-row "><div class="reading-text">문자열의 끝 요소가 같아도 동일한 종류의 관형 구성인지는 별도 검토가 필요하다.
 호식이두마리치킨 / 처갓집양념치킨 / 굽네치킨</div></div></section>
-<section class="read-slide" data-page="16" hidden><div class="reading-row "><h2 class="reading-title">교차 비교</h2></div><div class="reading-row "><div class="reading-text">행: 앞말 고정 / 열: 뒷말 고정  (관계 후보는 설명을 위한 가설)</div></div><div class="reading-row multiple"><div class="reading-text accent">뼈다귀 해장국</div><div class="reading-text accent">양념통닭</div><div class="reading-text accent">사진</div></div><div class="reading-row multiple"><div class="reading-text accent">할머니</div><div class="reading-text">조리·판매?</div><div class="reading-text">조리·판매?</div><div class="reading-text">피사체·촬영?</div></div><div class="reading-row multiple"><div class="reading-text accent">장모님</div><div class="reading-text">조리·판매?</div><div class="reading-text">조리·판매?</div><div class="reading-text">피사체·촬영?</div></div><div class="reading-row multiple"><div class="reading-text accent">처갓집</div><div class="reading-text">장소·조리?</div><div class="reading-text">장소·조리?</div><div class="reading-text">피사체·장소?</div></div></section>
+<section class="read-slide" data-page="16" hidden><div class="reading-row "><h2 class="reading-title">교차 비교</h2></div><div class="reading-row "><div class="reading-text">행: 앞말 고정 / 열: 뒷말 고정  (관계 후보는 설명을 위한 가설)</div></div><table class="reading-table"><thead><tr><th scope="col">앞말</th><th scope="col">뼈다귀 해장국</th><th scope="col">양념통닭</th><th scope="col">사진</th></tr></thead><tbody><tr><th scope="row">할머니</th><td>조리·판매?</td><td>조리·판매?</td><td>피사체·촬영?</td></tr><tr><th scope="row">장모님</th><td>조리·판매?</td><td>조리·판매?</td><td>피사체·촬영?</td></tr><tr><th scope="row">처갓집</th><td>장소·조리?</td><td>장소·조리?</td><td>피사체·장소?</td></tr></tbody></table></section>
 <section class="read-slide" data-page="17" hidden><div class="reading-row "><h2 class="reading-title">윤곽과 활성역</h2></div><div class="reading-row "><div class="reading-text">윤곽(profile): ‘할머니 사진’이 가리키는 대상은 사진이다.</div></div><div class="reading-row multiple"><div class="reading-text">사진 속 인물</div><div class="reading-text">촬영 행위</div><div class="reading-text">소유 관계</div></div><div class="reading-row "><div class="reading-text">활성역(active zone): 관계에 직접 관여하는 개념 구조의 일부.
 Langacker(2008)의 개념을 한국어 명사 결합에 적용한 분석 제안.</div></div></section>
 <section class="read-slide" data-page="18" hidden><div class="reading-row "><h2 class="reading-title">상호 제약</h2></div><div class="reading-row multiple"><div class="reading-example">할머니</div><div class="reading-example">뼈다귀 해장국</div></div><div class="reading-row "><div class="reading-text">앞말은 음식의 조리·판매 관련 해석을, 뒷말은 ‘할머니’의 가능한 역할을 제한할 수 있다.
@@ -170,7 +178,7 @@ const initial=Number(new URLSearchParams(location.search).get('slide'));if(Numbe
 let group=picker;
 slides.forEach((s,i)=>{if(s.dataset.section){group=document.createElement('optgroup');group.label=s.dataset.section;picker.append(group)}group.append(new Option((i+1)+'. '+s.dataset.title,i));});
 let readMode=matchMedia('(max-width:600px) and (orientation:portrait)').matches;
-function setMode(value){readMode=value;document.body.classList.toggle('read-mode',value);view.textContent=value?'슬라이드 보기':'읽기 보기';view.setAttribute('aria-pressed',String(value));deck.scrollTop=0;scheduleFit();}
+function setMode(value){readMode=value;document.body.classList.toggle('read-mode',value);view.textContent=value?'슬라이드 보기':'읽기 보기';view.setAttribute('aria-pressed',String(value));stage.inert=value;stage.setAttribute('aria-hidden',String(value));document.querySelector('.reading').inert=!value;document.querySelector('.reading').setAttribute('aria-hidden',String(!value));deck.scrollTop=0;deck.scrollLeft=0;scheduleFit();}
 function renderSlide(){slides.forEach((s,i)=>{s.classList.toggle('active',i===idx);s.inert=i!==idx;s.setAttribute('aria-hidden',String(i!==idx))});readSlides.forEach((s,i)=>{s.classList.toggle('active',i===idx);s.hidden=i!==idx});picker.value=String(idx);progress.value=idx+1;document.querySelector('#pageNum').textContent=(idx+1)+' / '+slides.length;document.querySelector('#prev-btn').disabled=idx===0;document.querySelector('#next-btn').disabled=idx===slides.length-1;deck.scrollTop=0;}
 function go(i){idx=Math.max(0,Math.min(slides.length-1,i));renderSlide();}
 document.querySelector('#prev-btn').addEventListener('click',()=>go(idx-1));document.querySelector('#next-btn').addEventListener('click',()=>go(idx+1));picker.addEventListener('change',()=>go(Number(picker.value)));
@@ -186,6 +194,6 @@ function scheduleFit(){clearTimeout(fitTimer);fitTimer=setTimeout(fit,80);}
 if(window.ResizeObserver)new ResizeObserver(scheduleFit).observe(deck);window.addEventListener('resize',scheduleFit);if(document.fonts?.ready)document.fonts.ready.then(scheduleFit);
 progress.max=slides.length;setMode(readMode);renderSlide();scheduleFit();
 let startX=null,startY=null;deck.addEventListener('touchstart',e=>{if(!readMode&&e.touches.length===1){startX=e.touches[0].clientX;startY=e.touches[0].clientY}},{passive:true});deck.addEventListener('touchend',e=>{if(startX===null||readMode)return;let x=e.changedTouches[0].clientX-startX,y=e.changedTouches[0].clientY-startY;startX=null;startY=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.5)go(idx+(x<0?1:-1))},{passive:true});
-window.addEventListener('beforeprint',()=>{let was=readMode;readMode=false;fit();readMode=was});
+window.addEventListener('beforeprint',()=>{let was=readMode;readMode=false;fit();readMode=was});window.addEventListener('afterprint',scheduleFit);
 </script>
 </body></html>
